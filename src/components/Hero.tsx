@@ -158,7 +158,7 @@ export function Hero() {
           {/* Framed Portrait / Monogram Column */}
           <HeroReveal delay={0.12} className="lg:col-span-4">
             <div className="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)]">
-              <div className="relative aspect-[4/4.3] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
+              <div className="relative aspect-[4/3.6] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
                 {profile.avatar.isAvailable && profile.avatar.src ? (
                   <Image
                     src={profile.avatar.src}
@@ -166,7 +166,7 @@ export function Hero() {
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 360px"
-                    className="object-cover"
+                    className="object-cover object-[66%_45%]"
                   />
                 ) : (
                   <div className="swiss-grid-pattern flex h-full w-full flex-col items-center justify-center p-6 text-center">

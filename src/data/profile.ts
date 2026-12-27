@@ -82,9 +82,9 @@ export const profile = {
    * update `src`, and set `isAvailable: true`.
    */
   avatar: {
-    src: "",
+    src: "/images/profile.jpg",
     alt: "Portrait of Abishek Khanal",
-    isAvailable: false,
+    isAvailable: true,
   },
 
   /**
@@ -104,14 +104,14 @@ export const profile = {
     {
       id: "email",
       label: "Email",
-      value: "",
+      value: "abishekkhanal144@gmail.com",
       placeholderText: "you@example.com (editable placeholder)",
       hrefPrefix: "mailto:",
     },
     {
       id: "github",
       label: "GitHub",
-      value: "",
+      value: "https://github.com/abishe443",
       placeholderText: "github.com/your-username (editable placeholder)",
     },
     {
