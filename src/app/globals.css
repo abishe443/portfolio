@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafaf8;
+  --surface: #f2f1ec;
+  --surface-elevated: #ffffff;
+  --border: #e0ddd4;
+  --border-strong: #c8c4b8;
+  --text: #141413;
+  --text-muted: #575650;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff4ff;
+  --accent-ink: #ffffff;
+  --status-amber-bg: #fef7e6;
+  --status-amber-border: #ead29c;
+  --status-amber-text: #7c5206;
+  --status-green-bg: #ecfdf3;
+  --status-green-border: #a6e3be;
+  --status-green-text: #14532d;
+  --status-red-bg: #fef2f2;
+  --status-red-border: #fecaca;
+  --status-red-text: #7f1d1d;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0f12;
+  --surface: #15181e;
+  --surface-elevated: #1b1f27;
+  --border: #262b35;
+  --border-strong: #373f4d;
+  --text: #f2f3f5;
+  --text-muted: #9ca3af;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: #172554;
+  --accent-ink: #0b1120;
+  --status-amber-bg: #291f0c;
+  --status-amber-border: #5a4217;
+  --status-amber-text: #fcd34d;
+  --status-green-bg: #0c2618;
+  --status-green-border: #1e5638;
+  --status-green-text: #86efac;
+  --status-red-bg: #2a1215;
+  --status-red-border: #632329;
+  --status-red-text: #fca5a5;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Subtle Swiss architectural grid pattern for the portrait placeholder frame */
+.swiss-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Accessible keyboard focus indicator */
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
