@@ -167,16 +167,7 @@ All editable content lives under `src/data/`:
    ```
 
 ### CV / Resume PDF
-1. Place your PDF at `public/cv/abishek-khanal-cv.pdf`.
-2. Open `src/data/profile.ts` and update:
-   ```ts
-   cv: {
-     filePath: "/cv/abishek-khanal-cv.pdf",
-     label: "Download CV",
-     placeholderLabel: "CV Coming Soon",
-     isAvailable: true,
-   },
-   ```
+Place the real PDF at `public/cv/abishek-khanal-cv.pdf` and rebuild. The homepage checks for the file during rendering. When present, the hero offers Download CV and the Education section offers View CV and Download CV. Otherwise the resume card displays CV Coming Soon.
 
 ---
 

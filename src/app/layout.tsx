@@ -1,24 +1,41 @@
+import { ConsoleTools } from "@/components/ConsoleTools";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { profile } from "@/data/profile";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/profile";
 import { buildPersonJsonLd } from "@/lib/seo";
 import { isValidExternalUrl } from "@/lib/utils";
-import { ThemeProvider, themeInitScript } from "@/components/ThemeProvider";
+import { themeInitScript } from "@/lib/theme";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { InteractiveBackground } from "@/components/InteractiveBackground";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-const validSiteUrl = isValidExternalUrl(siteConfig.url) ? siteConfig.url : undefined;
+const validSiteUrl = isValidExternalUrl(siteConfig.url)
+  ? siteConfig.url
+  : undefined;
 
 export const metadata: Metadata = {
   title: {
@@ -59,7 +76,7 @@ export default function RootLayout({
     <html
       lang={siteConfig.language}
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -68,8 +85,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-screen antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body id="page-start" className="min-h-screen antialiased">
+        <ThemeProvider>
+          <InteractiveBackground />
+          {children}
+          <ConsoleTools
+            hasCV={existsSync(
+              join(process.cwd(), "public", profile.cv.filePath),
+            )}
+          />
+        </ThemeProvider>
       </body>
     </html>
   );

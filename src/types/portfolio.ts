@@ -59,6 +59,7 @@ export interface Project {
   contribution: string;
   challenges: string;
   solutions: string;
+  learned?: string;
   liveUrl?: string;
   sourceUrl?: string;
   featured?: boolean;
@@ -73,7 +74,7 @@ export interface EducationItem {
   institution: string;
   location: string;
   period: string;
-  status: "In Progress" | "Completed";
+  status?: "In Progress" | "Completed";
   coursework: string[];
   milestones: string[];
   note?: string;
@@ -110,12 +111,12 @@ export interface AchievementItem {
 }
 
 export interface ContactChannel {
-  id: "email" | "github" | "linkedin";
+  id: "email" | "github" | "linkedin" | "instagram" | "facebook" | "youtube" | "tiktok";
   label: string;
   /** Leave empty until you are ready to publish your real address/URL. */
   value: string;
   /** Display hint shown only while value is empty. */
-  placeholderText: string;
+  placeholderText?: string;
   hrefPrefix?: string;
 }
 

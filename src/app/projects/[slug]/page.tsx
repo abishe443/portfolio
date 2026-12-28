@@ -1,3 +1,4 @@
+import {Words} from "@/components/Words";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -43,7 +44,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <article className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] transition-transform hover:text-[var(--accent)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Projects</span>
@@ -62,10 +63,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               ) : null}
             </div>
             <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
-              {project.title}
+              <Words>{project.title}</Words>
             </h1>
             <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[var(--text-muted)]">
-              {project.summary}
+              <Words>{project.summary}</Words>
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -133,26 +134,27 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           <div className="mt-10 space-y-8 text-[15px] leading-[1.75] text-[var(--text-muted)]">
             <section>
-              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]">Overview</h2>
-              <p>{project.description}</p>
+              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]"><Words>Overview</Words></h2>
+              <p><Words>{project.description}</Words></p>
             </section>
             <section>
-              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]">My Contribution</h2>
-              <p>{project.contribution}</p>
+              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]"><Words>My Contribution</Words></h2>
+              <p><Words>{project.contribution}</Words></p>
             </section>
             <section>
-              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]">Challenges</h2>
-              <p>{project.challenges}</p>
+              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]"><Words>Challenges</Words></h2>
+              <p><Words>{project.challenges}</Words></p>
             </section>
             <section>
-              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]">Solutions</h2>
-              <p>{project.solutions}</p>
+              <h2 className="mb-2 text-lg font-semibold text-[var(--text)]"><Words>Solutions</Words></h2>
+              <p><Words>{project.solutions}</Words></p>
             </section>
-            {project.skillsDemonstrated.length > 0 ? (
+            {project.learned && <section><h2 className="mb-2 text-lg font-semibold"><Words>What I learned</Words></h2><p><Words>{project.learned}</Words></p></section>}
+{project.skillsDemonstrated.length > 0 ? (
               <section>
-                <h2 className="mb-3 text-lg font-semibold text-[var(--text)]">
+                <h2 className="mb-3 text-lg font-semibold text-[var(--text)]"><Words>
                   Skills Demonstrated
-                </h2>
+                </Words></h2>
                 <div className="flex flex-wrap gap-2">
                   {project.skillsDemonstrated.map((skill) => (
                     <span

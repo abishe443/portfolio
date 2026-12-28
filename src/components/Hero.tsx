@@ -1,204 +1,156 @@
 "use client";
+import { Words } from "@/components/Words";
 
-import Image from "next/image";
-import { ArrowDownRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowDown, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
-import { featuredSkillNames } from "@/data/skills";
+import { TerminalSquare } from "lucide-react";
+import { Portrait } from "./Portrait";
+import { SocialLinks } from "./SocialLinks";
+import { AnimatedButton } from "@/components/AnimatedButton";
 import { HeroReveal } from "@/components/MotionPrimitives";
-import { isValidEmail, isValidExternalUrl } from "@/lib/utils";
 
-function SocialIcon({ id }: { id: "email" | "github" | "linkedin" }) {
-  if (id === "email") return <Mail className="h-3.5 w-3.5" aria-hidden="true" />;
-  if (id === "github") return <Github className="h-3.5 w-3.5" aria-hidden="true" />;
-  return <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />;
+function Typed({
+  text,
+  start,
+  step = 10,
+}: {
+  text: string;
+  start: number;
+  step?: number;
+}) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {Array.from(text, (char, i) => (
+          <span
+            className="glyph"
+            key={i}
+            style={{ animationDelay: start + i * step + "ms" }}
+          >
+            {char}
+          </span>
+        ))}
+      </span>
+    </>
+  );
 }
 
-export function Hero() {
+function NameWave({ word, start = 0 }: { word: string; start?: number }) {
   return (
-    <section
-      id="home"
-      aria-labelledby="hero-heading"
-      className="border-b border-[var(--border)]"
-    >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Primary Identity Column */}
-          <div className="lg:col-span-8">
-            <HeroReveal delay={0}>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--text-muted)] uppercase">
-                <span
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+    <>
+      {Array.from(word, (letter, index) => (
+        <span
+          aria-hidden="true"
+          key={index}
+          className="name-letter"
+          style={{ animationDelay: start + index * 26 + "ms" }}
+        >
+          {letter}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
+  void _hasCV;
+  const nameParts = profile.displayName.split(" ");
+  const firstName = nameParts[0] ?? profile.displayName;
+  const lastName = nameParts.slice(1).join(" ");
+  return (
+    <section id="home" aria-labelledby="hero-heading" className="stage">
+      <div className="stage-inner">
+        <div className="stage-copy">
+          {/* Step 2: Introduction Label */}
+          <HeroReveal delay={0.08}>
+            <p className="student-role">
+              <span aria-hidden="true">&gt;_</span>
+              <span className="type-role">
+                <Typed text={profile.role} start={110} step={9} />
+              </span>
+            </p>
+          </HeroReveal>
+
+          {/* Step 3: Name */}
+          <h1
+            id="hero-heading"
+            aria-label={profile.displayName}
+            className="text-[var(--text)]"
+          >
+            <span className="hero-first" data-word="">
+              <NameWave word={firstName} start={0} />
+            </span>
+            {lastName ? (
+              <>
+                {" "}
+                <span className="hero-signature" data-word="">
+                  <NameWave word={lastName} start={40} />
+                  <span className="terminal-caret" aria-hidden="true" />
+                </span>
+              </>
+            ) : null}
+          </h1>
+
+          {/* Step 4: Subtitle & stack line */}
+          <HeroReveal delay={0.28}>
+            <p className="stage-intro">
+              <Words>
+                I’m learning full-stack web development with the MERN stack and
+                exploring UI/UX design.
+              </Words>
+            </p>
+          </HeroReveal>
+          <p className="type-skills font-mono text-xs mt-3 text-[var(--accent)]">
+            <Typed text="React · Node.js · MongoDB" start={460} step={12} />
+          </p>
+
+          {/* Step 6: Water-Wave CTA Buttons */}
+          <div className="stage-actions mt-8 flex flex-wrap items-center gap-3.5">
+            <HeroReveal delay={0.38} className="inline-flex">
+              <AnimatedButton
+                href="#skills"
+                variant="primary"
+                magnetic
+                waterWave
+              >
+                <span>Explore Skills</span>
+                <ArrowDownRight
+                  className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                   aria-hidden="true"
                 />
-                <span>{profile.role}</span>
-              </div>
+              </AnimatedButton>
             </HeroReveal>
-
-            <HeroReveal delay={0.05}>
-              <h1
-                id="hero-heading"
-                className="text-4xl font-semibold tracking-[-0.035em] text-[var(--text)] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
-              >
-                {profile.displayName}
-              </h1>
-            </HeroReveal>
-
-            <HeroReveal delay={0.1}>
-              <p className="mt-6 max-w-[60ch] text-base leading-[1.7] text-[var(--text-muted)] sm:text-lg">
-                {profile.introduction}
-              </p>
-            </HeroReveal>
-
-            {/* Primary CTAs */}
-            <HeroReveal delay={0.15}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  className="inline-flex h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
-                >
-                  <span>Explore My Work</span>
-                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex h-11 items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  Contact Me
-                </a>
-                {profile.cv.isAvailable ? (
-                  <a
-                    href={profile.cv.filePath}
-                    download
-                    className="inline-flex h-11 items-center gap-2 rounded-sm border border-[var(--border)] bg-transparent px-4 text-sm font-medium text-[var(--text)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface)]"
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>{profile.cv.label}</span>
-                  </a>
-                ) : (
-                  <span
-                    className="inline-flex h-11 items-center gap-2 rounded-sm border border-dashed border-[var(--border-strong)] px-4 font-mono text-[11px] font-medium text-[var(--text-muted)]"
-                    title="Add your PDF at public/cv/abishek-khanal-cv.pdf and enable avatar/cv in src/data/profile.ts"
-                  >
-                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{profile.cv.placeholderLabel}</span>
-                  </span>
-                )}
-              </div>
-            </HeroReveal>
-
-            {/* Social / Contact Links */}
-            <HeroReveal delay={0.2}>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--border)] pt-6">
-                <span className="font-mono text-[11px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                  Profiles
-                </span>
-                <div className="flex flex-wrap items-center gap-4">
-                  {profile.contactChannels.map((channel) => {
-                    const isConfigured =
-                      channel.id === "email"
-                        ? isValidEmail(channel.value)
-                        : isValidExternalUrl(channel.value);
-
-                    if (isConfigured) {
-                      const href =
-                        channel.id === "email"
-                          ? `${channel.hrefPrefix ?? "mailto:"}${channel.value}`
-                          : channel.value;
-                      return (
-                        <a
-                          key={channel.id}
-                          href={href}
-                          target={channel.id === "email" ? undefined : "_blank"}
-                          rel={channel.id === "email" ? undefined : "noopener noreferrer"}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-                        >
-                          <SocialIcon id={channel.id} />
-                          <span>{channel.label}</span>
-                        </a>
-                      );
-                    }
-
-                    return (
-                      <a
-                        key={channel.id}
-                        href="#contact"
-                        className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-                        title={`${channel.label} link not added yet — editable in src/data/profile.ts`}
-                      >
-                        <SocialIcon id={channel.id} />
-                        <span>{channel.label}</span>
-                        <span className="rounded-sm border border-dashed border-[var(--border-strong)] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.05em]">
-                          Soon
-                        </span>
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </HeroReveal>
-
-            {/* Featured Skills Strip */}
-            <HeroReveal delay={0.25}>
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <span className="mr-1 font-mono text-[11px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                  Focus
-                </span>
-                {featuredSkillNames.map((name) => (
-                  <span
-                    key={name}
-                    className="rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text)]"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
+            <HeroReveal delay={0.46} className="inline-flex">
+              <AnimatedButton href="#contact" variant="secondary" waterWave>
+                <Mail
+                  className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[1px]"
+                  aria-hidden="true"
+                />
+                <span>Contact Me</span>
+              </AnimatedButton>
             </HeroReveal>
           </div>
 
-          {/* Framed Portrait / Monogram Column */}
-          <HeroReveal delay={0.12} className="lg:col-span-4">
-            <div className="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)]">
-              <div className="relative aspect-[4/4.3] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
-                {profile.avatar.isAvailable && profile.avatar.src ? (
-                  <Image
-                    src={profile.avatar.src}
-                    alt={profile.avatar.alt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 360px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="swiss-grid-pattern flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface-elevated)] font-mono text-3xl font-semibold tracking-[-0.04em] text-[var(--accent)]">
-                      {profile.monogram}
-                    </div>
-                    <p className="mt-5 font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
-                      Portrait Placeholder
-                    </p>
-                    <p className="mt-1.5 max-w-[24ch] text-xs text-[var(--text-muted)]">
-                      Add your photo in <code className="font-mono text-[11px]">public/images</code>
-                    </p>
-                  </div>
-                )}
-              </div>
-              <dl className="grid grid-cols-2 divide-x divide-[var(--border)] text-xs">
-                <div className="p-3.5">
-                  <dt className="font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                    Degree
-                  </dt>
-                  <dd className="mt-1 font-medium text-[var(--text)]">BIT (In Progress)</dd>
-                </div>
-                <div className="p-3.5">
-                  <dt className="font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                    Direction
-                  </dt>
-                  <dd className="mt-1 font-medium text-[var(--text)]">{profile.careerGoal}</dd>
-                </div>
-              </dl>
-            </div>
+          <HeroReveal delay={0.54} className="hero-links">
+            <SocialLinks mode="icons" />
+            <button
+              className="terminal-trigger"
+              onClick={() => window.dispatchEvent(new Event("open-terminal"))}
+            >
+              <TerminalSquare size={17} aria-hidden />
+              Terminal
+            </button>
           </HeroReveal>
         </div>
+
+        {/* Step 5: Profile Photograph */}
+        <Portrait />
+
+        <a className="scroll-link" href="#about">
+          <ArrowDown size={16} aria-hidden className="scroll-link-arrow" />
+          Scroll to explore
+        </a>
       </div>
     </section>
   );

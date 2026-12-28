@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { profile } from "@/data/profile";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -10,6 +13,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
+  const hasCV = existsSync(join(process.cwd(), "public", profile.cv.filePath));
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
@@ -18,7 +22,7 @@ export default function HomePage() {
         <About />
         <Skills />
         <Projects />
-        <Education />
+        <Education hasCV={hasCV} />
         <Journey />
         <OptionalSections />
         <Contact />

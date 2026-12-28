@@ -34,7 +34,7 @@ export function OptionalSections() {
                 />
               </div>
               <div className="lg:col-span-8">
-                <Reveal className="space-y-4">
+                <Reveal kind="group" className="space-y-4">
                   {experience.map((item) => (
                     <article
                       key={item.id}
@@ -97,7 +97,7 @@ export function OptionalSections() {
                 />
               </div>
               <div className="lg:col-span-8">
-                <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Reveal kind="group" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {achievements.map((item) => (
                     <article
                       key={item.id}

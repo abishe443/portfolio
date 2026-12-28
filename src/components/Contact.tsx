@@ -1,21 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  AlertCircle,
-  ArrowUpRight,
-  CheckCircle2,
-  Github,
-  Linkedin,
-  Mail,
-  Send,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, Send, Copy, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/MotionPrimitives";
 import { SectionHeader } from "@/components/SectionHeader";
 import { isValidEmail, isValidExternalUrl } from "@/lib/utils";
 
-const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() ?? "";
+const FORMSPREE_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() ?? "";
 const IS_FORMSPREE_CONFIGURED = isValidExternalUrl(FORMSPREE_ENDPOINT);
 
 interface FormState {
@@ -27,13 +20,20 @@ interface FormState {
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
-function ChannelIcon({ id }: { id: "email" | "github" | "linkedin" }) {
-  if (id === "email") return <Mail className="h-4 w-4" aria-hidden="true" />;
-  if (id === "github") return <Github className="h-4 w-4" aria-hidden="true" />;
-  return <Linkedin className="h-4 w-4" aria-hidden="true" />;
-}
-
 export function Contact() {
+  const email = profile.contactChannels.find(
+    (channel) => channel.id === "email",
+  )?.value;
+  const [notice, setNotice] = useState("");
+  async function copyEmail() {
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      setNotice("Email copied");
+    } catch {
+      setNotice("Select the email address to copy it manually.");
+    }
+  }
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
@@ -74,6 +74,8 @@ export function Contact() {
     if (Object.keys(validationErrors).length > 0) {
       setStatus("idle");
       setStatusMessage("");
+      const first = Object.keys(validationErrors)[0];
+      document.getElementById("contact-" + first)?.focus();
       return;
     }
 
@@ -124,145 +126,57 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="border-b border-[var(--border)]"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <SectionHeader
               index="06"
               eyebrow="Contact"
               title="Get in Touch"
-              description="Open to connecting about web development learning, collaborations, or future internships."
+              description="Have a question or a project idea? Let’s talk."
               headingId="contact-heading"
             />
           </div>
 
           <div className="lg:col-span-8">
             <Reveal>
-              {/* Public Contact & Social Channels */}
-              <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {profile.contactChannels.map((channel) => {
-                  const isConfigured =
-                    channel.id === "email"
-                      ? isValidEmail(channel.value)
-                      : isValidExternalUrl(channel.value);
-
-                  if (isConfigured) {
-                    const href =
-                      channel.id === "email"
-                        ? `${channel.hrefPrefix ?? "mailto:"}${channel.value}`
-                        : channel.value;
-                    return (
-                      <a
-                        key={channel.id}
-                        href={href}
-                        target={channel.id === "email" ? undefined : "_blank"}
-                        rel={channel.id === "email" ? undefined : "noopener noreferrer"}
-                        className="group flex flex-col justify-between rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--accent)]"
-                      >
-                        <div className="flex items-center justify-between text-[var(--text-muted)] group-hover:text-[var(--accent)]">
-                          <ChannelIcon id={channel.id} />
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </div>
-                        <div className="mt-4">
-                          <p className="font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                            {channel.label}
-                          </p>
-                          <p className="mt-1 truncate text-xs font-medium text-[var(--text)]">
-                            {channel.value}
-                          </p>
-                        </div>
-                      </a>
-                    );
-                  }
-
-                  return (
-                    <div
-                      key={channel.id}
-                      className="flex flex-col justify-between rounded-sm border border-dashed border-[var(--border-strong)] bg-[var(--surface)]/60 p-4"
-                    >
-                      <div className="flex items-center justify-between text-[var(--text-muted)]">
-                        <ChannelIcon id={channel.id} />
-                        <span className="font-mono text-[9px] tracking-[0.06em] uppercase">
-                          Placeholder
-                        </span>
-                      </div>
-                      <div className="mt-4">
-                        <p className="font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                          {channel.label}
-                        </p>
-                        <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                          {channel.placeholderText}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Formspree Contact Form */}
-              <div className="rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
-                  <div>
-                    <h3 className="text-base font-semibold tracking-[-0.015em] text-[var(--text)]">
-                      Send a Message
-                    </h3>
-                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                      Powered by Formspree (environment-configured).
-                    </p>
-                  </div>
-                  <span
-                    className="rounded-sm border px-2 py-0.5 font-mono text-[10px] font-medium uppercase"
-                    style={
-                      IS_FORMSPREE_CONFIGURED
-                        ? {
-                            backgroundColor: "var(--status-green-bg)",
-                            borderColor: "var(--status-green-border)",
-                            color: "var(--status-green-text)",
-                          }
-                        : {
-                            backgroundColor: "var(--status-amber-bg)",
-                            borderColor: "var(--status-amber-border)",
-                            color: "var(--status-amber-text)",
-                          }
-                    }
+              {email && (
+                <div className="surface-card rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    className="flex items-center gap-2 text-sm font-medium hover:text-[var(--accent)] [overflow-wrap:anywhere]"
+                    href={"mailto:" + email}
                   >
-                    {IS_FORMSPREE_CONFIGURED ? "Formspree Connected" : "Not Configured"}
+                    <Mail
+                      size={18}
+                      aria-hidden
+                      className="text-[var(--accent)] shrink-0"
+                    />
+                    {email}
+                  </a>
+                  <button
+                    className="cmd-trigger"
+                    onClick={copyEmail}
+                    onBlur={() => setNotice("")}
+                  >
+                    <Copy size={14} aria-hidden />
+                    Copy email
+                  </button>
+                  <span
+                    role="status"
+                    className="empty:hidden w-full font-mono text-xs text-[var(--accent)]"
+                  >
+                    {notice}
                   </span>
                 </div>
-
-                {!IS_FORMSPREE_CONFIGURED ? (
-                  <div
-                    id="formspree-config-notice"
-                    role="status"
-                    className="mt-5 flex items-start gap-3 rounded-sm border p-4 text-sm"
-                    style={{
-                      backgroundColor: "var(--status-amber-bg)",
-                      borderColor: "var(--status-amber-border)",
-                      color: "var(--status-amber-text)",
-                    }}
-                  >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <div className="space-y-1 text-xs leading-relaxed">
-                      <p className="font-semibold">
-                        Contact form is not configured yet — submissions are disabled.
-                      </p>
-                      <p>
-                        To activate real message delivery, create a Formspree form and set{" "}
-                        <code className="rounded-sm bg-black/10 px-1 py-0.5 font-mono dark:bg-white/10">
-                          NEXT_PUBLIC_FORMSPREE_ENDPOINT
-                        </code>{" "}
-                        in <code className="font-mono">.env.local</code> (or your deployment
-                        environment settings), then rebuild the app. No messages are simulated.
-                      </p>
-                    </div>
-                  </div>
-                ) : null}
-
+              )}
+              {IS_FORMSPREE_CONFIGURED && (
                 <form
                   onSubmit={handleSubmit}
                   noValidate
                   aria-describedby={
-                    !IS_FORMSPREE_CONFIGURED ? "formspree-config-notice" : undefined
+                    !IS_FORMSPREE_CONFIGURED
+                      ? "formspree-config-notice"
+                      : undefined
                   }
                   className="mt-6 space-y-5"
                 >
@@ -281,11 +195,15 @@ export function Contact() {
                         autoComplete="name"
                         required
                         value={form.name}
-                        onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
+                        onChange={(e) =>
+                          setForm((prev) => ({ ...prev, name: e.target.value }))
+                        }
                         aria-invalid={Boolean(errors.name)}
-                        aria-describedby={errors.name ? "contact-name-error" : undefined}
+                        aria-describedby={
+                          errors.name ? "contact-name-error" : undefined
+                        }
                         placeholder="Your name"
-                        className="w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent)] focus:outline-none"
+                        className="w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-transform focus:border-[var(--accent)] focus:outline-2 focus:outline-[var(--accent)]"
                       />
                       {errors.name ? (
                         <p
@@ -312,11 +230,18 @@ export function Contact() {
                         autoComplete="email"
                         required
                         value={form.email}
-                        onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
+                        onChange={(e) =>
+                          setForm((prev) => ({
+                            ...prev,
+                            email: e.target.value,
+                          }))
+                        }
                         aria-invalid={Boolean(errors.email)}
-                        aria-describedby={errors.email ? "contact-email-error" : undefined}
+                        aria-describedby={
+                          errors.email ? "contact-email-error" : undefined
+                        }
                         placeholder="you@example.com"
-                        className="w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent)] focus:outline-none"
+                        className="w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-transform focus:border-[var(--accent)] focus:outline-2 focus:outline-[var(--accent)]"
                       />
                       {errors.email ? (
                         <p
@@ -342,9 +267,14 @@ export function Contact() {
                       name="subject"
                       type="text"
                       value={form.subject}
-                      onChange={(e) => setForm((prev) => ({ ...prev, subject: e.target.value }))}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          subject: e.target.value,
+                        }))
+                      }
                       placeholder="What would you like to talk about?"
-                      className="w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent)] focus:outline-none"
+                      className="w-full rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-transform focus:border-[var(--accent)] focus:outline-2 focus:outline-[var(--accent)]"
                     />
                   </div>
 
@@ -361,11 +291,18 @@ export function Contact() {
                       rows={5}
                       required
                       value={form.message}
-                      onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          message: e.target.value,
+                        }))
+                      }
                       aria-invalid={Boolean(errors.message)}
-                      aria-describedby={errors.message ? "contact-message-error" : undefined}
+                      aria-describedby={
+                        errors.message ? "contact-message-error" : undefined
+                      }
                       placeholder="Write your message here..."
-                      className="w-full resize-y rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent)] focus:outline-none"
+                      className="w-full resize-y rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/70 transition-transform focus:border-[var(--accent)] focus:outline-2 focus:outline-[var(--accent)]"
                     />
                     {errors.message ? (
                       <p
@@ -388,7 +325,10 @@ export function Contact() {
                         color: "var(--status-green-text)",
                       }}
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>{statusMessage}</span>
                     </div>
                   ) : null}
@@ -403,7 +343,10 @@ export function Contact() {
                         color: "var(--status-red-text)",
                       }}
                     >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>{statusMessage}</span>
                     </div>
                   ) : null}
@@ -411,8 +354,10 @@ export function Contact() {
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <button
                       type="submit"
-                      disabled={!IS_FORMSPREE_CONFIGURED || status === "submitting"}
-                      className="inline-flex h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] transition-colors duration-150 hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                      disabled={
+                        !IS_FORMSPREE_CONFIGURED || status === "submitting"
+                      }
+                      className="inline-flex h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] transition-[background-color,transform] duration-150 hover:-translate-y-[1px] hover:bg-[var(--accent-hover)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       <span>
@@ -428,7 +373,7 @@ export function Contact() {
                     </p>
                   </div>
                 </form>
-              </div>
+              )}
             </Reveal>
           </div>
         </div>

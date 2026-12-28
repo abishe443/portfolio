@@ -9,7 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { MotionConfig } from "motion/react";
+
+import { STORAGE_KEY } from "@/lib/theme";
 
 type Theme = "light" | "dark";
 
@@ -22,8 +23,6 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "ak-portfolio-theme";
-
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
   if (theme === "dark") {
@@ -34,7 +33,7 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -44,13 +43,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         setThemeState(saved);
         applyTheme(saved);
       } else {
-        // Default theme is warm-paper light mode as approved.
-        setThemeState("light");
-        applyTheme("light");
+        setThemeState("dark");
+        applyTheme("dark");
       }
     } catch {
-      setThemeState("light");
-      applyTheme("light");
+      setThemeState("dark");
+      applyTheme("dark");
     } finally {
       setMounted(true);
     }
@@ -67,17 +65,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => {
-      const next: Theme = current === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage errors.
-      }
-      return next;
-    });
-  }, []);
+    setTheme(
+      document.documentElement.classList.contains("dark") ? "light" : "dark",
+    );
+  }, [setTheme]);
 
   const value = useMemo(
     () => ({ theme, mounted, toggleTheme, setTheme }),
@@ -85,9 +76,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <ThemeContext.Provider value={value}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
@@ -98,20 +87,3 @@ export function useTheme(): ThemeContextValue {
   }
   return context;
 }
-
-/**
- * Tiny inline script placed in <head> to prevent theme flash on first paint.
- * Respects saved preference; defaults to warm-paper light mode.
- */
-export const themeInitScript = `
-(function() {
-  try {
-    var saved = localStorage.getItem("${STORAGE_KEY}");
-    if (saved === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  } catch (e) {}
-})();
-`;

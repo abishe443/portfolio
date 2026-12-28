@@ -1,33 +1,36 @@
 import type { Project } from "@/types/portfolio";
 
-/**
- * Add your real projects to this array when they are ready.
- * No sample or fictional projects are included to keep your portfolio 100% honest.
- *
- * Example structure (uncomment and replace with real information):
- *
- * {
- *   slug: "my-first-mern-app",
- *   title: "Project Title",
- *   category: "Full-Stack Web App",
- *   summary: "One-line summary of what the project solves.",
- *   description: "Longer explanation of context, goals, and audience.",
- *   image: "/images/projects/my-first-mern-app.png",
- *   imageAlt: "Screenshot of Project Title",
- *   year: "2026",
- *   role: "Solo Developer",
- *   technologies: ["MongoDB", "Express.js", "React", "Node.js"],
- *   skillsDemonstrated: ["UI/UX Design", "Problem Solving"],
- *   contribution: "What you personally designed and built.",
- *   challenges: "Key technical or design challenge encountered.",
- *   solutions: "How you approached and solved that challenge.",
- *   liveUrl: "https://example.com",
- *   sourceUrl: "https://github.com/your-username/repo",
- *   featured: true,
- *   status: "Completed",
- * }
- */
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    slug: "developer-console",
+    title: "Developer Console Portfolio",
+    category: "Web development",
+    year: "2026",
+    summary:
+      "My personal site, with keyboard shortcuts, a small terminal and an interactive portrait.",
+    description:
+      "Visitors can browse my education and skills, search for a section with Ctrl+K or download my résumé. The same actions are available through touch controls.",
+    role: "Portfolio owner and design direction",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    skillsDemonstrated: [
+      "Responsive design",
+      "Keyboard navigation",
+      "Performance profiling",
+    ],
+    contribution:
+      "I chose the console design, requested the interactions and reported lag during testing. Codex assisted with implementation.",
+    challenges: "The background was redrawn every time the theme changed.",
+    solutions: "Reuse the same canvas and change its opacity with the theme.",
+    learned:
+      "A single theme change triggered 198 canvas strokes. Measuring them showed where to cut unnecessary work.",
+    sourceUrl: "https://github.com/abishe443/portfolio",
+    liveUrl: "https://portfolio-seven-phi-41.vercel.app",
+    image: "/images/projects/console.webp",
+    imageAlt: "My portfolio home page in dark mode",
+    featured: true,
+    status: "In Progress",
+  },
+];
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

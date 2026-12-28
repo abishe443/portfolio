@@ -1,9 +1,10 @@
 "use client";
+import { Words } from "@/components/Words";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { TechnologyIcon } from "./TechnologyIcon";
 import { skillCategories, skills } from "@/data/skills";
 import { projects } from "@/data/projects";
 import type { SkillCategoryId } from "@/types/portfolio";
@@ -29,7 +30,10 @@ export function Skills() {
     return skillCategories.filter((cat) => cat.id === activeCategory);
   }, [activeCategory]);
 
-  const projectSlugSet = useMemo(() => new Set(projects.map((p) => p.slug)), []);
+  const projectSlugSet = useMemo(
+    () => new Set(projects.map((p) => p.slug)),
+    [],
+  );
 
   return (
     <section
@@ -37,67 +41,42 @@ export function Skills() {
       aria-labelledby="skills-heading"
       className="border-b border-[var(--border)]"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <SectionHeader
               index="02"
               eyebrow="Skills"
-              title="Skills & Expertise"
-              description="Only confirmed skills are listed, classified honestly without arbitrary percentage bars."
+              title="Technical Skills"
               headingId="skills-heading"
             />
-            <div className="mt-6 hidden rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4 lg:block">
-              <p className="font-mono text-[10px] font-medium tracking-[0.1em] text-[var(--text-muted)] uppercase">
-                Proficiency Key
-              </p>
-              <div className="mt-3 space-y-2 text-xs text-[var(--text-muted)]">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-sm border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">
-                    Familiar
-                  </span>
-                  <span>Understands basics &amp; syntax</span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--text)]">
-                    Core Strength
-                  </span>
-                  <span>Interpersonal capability</span>
-                </div>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-8">
-            <Reveal>
+            <div>
               {/* Category Filter Tabs */}
               <div
-                role="tablist"
+                role="group"
                 aria-label="Filter skills by category"
-                className="mb-6 flex flex-wrap gap-1.5 border-b border-[var(--border)] pb-4"
+                className="mb-4 flex flex-wrap gap-1.5 border-b border-[var(--border)] pb-3.5"
               >
                 {filterTabs.map((tab) => {
                   const isActive = activeCategory === tab.id;
                   return (
                     <button
                       key={tab.id}
-                      role="tab"
                       type="button"
-                      aria-selected={isActive}
+                      aria-pressed={isActive}
                       onClick={() => setActiveCategory(tab.id)}
                       className={cn(
-                        "relative rounded-sm px-3 py-1.5 font-mono text-[11px] font-medium transition-colors duration-150 cursor-pointer",
+                        "relative min-h-9 rounded-[8px] px-3 py-1 font-mono text-[11px] font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] cursor-pointer",
                         isActive
                           ? "text-[var(--accent-ink)]"
-                          : "border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]",
+                          : "border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)] hover:border-[var(--accent-border)] hover:text-[var(--text)]",
                       )}
                     >
                       {isActive ? (
-                        <motion.span
-                          layoutId="skills-filter-pill"
-                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                          className="absolute inset-0 -z-0 rounded-sm bg-[var(--accent)]"
-                        />
+                        <span className="absolute inset-0 -z-0 rounded-[8px] bg-[var(--accent)]" />
                       ) : null}
                       <span className="relative z-10">{tab.label}</span>
                     </button>
@@ -105,88 +84,103 @@ export function Skills() {
                 })}
               </div>
 
-              {/* Categorized Swiss Cards */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {visibleCategories.map((category) => {
+              {/* Balanced Compact Grid */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {visibleCategories.map((category, catIdx) => {
                   const categorySkills = skills.filter(
                     (skill) => skill.category === category.id,
                   );
+                  const familiar = categorySkills.every(
+                    (s) => s.level === "Familiar",
+                  );
+                  const isDesign = category.id === "design";
                   return (
-                    <article
+                    <Reveal
                       key={category.id}
+                      kind="card"
+                      index={catIdx}
                       className={cn(
-                        "flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface-elevated)] p-5",
-                        visibleCategories.length === 1 || category.isCoreStrength
+                        visibleCategories.length === 1 ||
+                          category.isCoreStrength
                           ? "sm:col-span-2"
                           : "",
                       )}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="text-base font-semibold tracking-[-0.015em] text-[var(--text)]">
-                            {category.label}
+                      {" "}
+                      <article className="surface-card flex flex-col rounded-[10px] p-3.5 h-full">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3
+                            className={cn(
+                              "text-[14.5px] font-semibold tracking-[-0.015em]",
+                              isDesign
+                                ? "text-[var(--accent-secondary)]"
+                                : "text-[var(--text)]",
+                            )}
+                          >
+                            <Words>{category.label}</Words>
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
-                            {category.description}
-                          </p>
+                          {familiar ? (
+                            <span className="shrink-0 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)]">
+                              Familiar
+                            </span>
+                          ) : null}
                         </div>
-                        <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
-                          {String(categorySkills.length).padStart(2, "0")}
-                        </span>
-                      </div>
 
-                      <ul className="mt-5 flex flex-wrap gap-2">
-                        {categorySkills.map((skill) => {
-                          const hasProjectLink =
-                            skill.projectSlug && projectSlugSet.has(skill.projectSlug);
-                          const hasProofLink = Boolean(skill.proofUrl);
+                        <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                          {categorySkills.map((skill, index) => {
+                            const hasProjectLink =
+                              skill.projectSlug &&
+                              projectSlugSet.has(skill.projectSlug);
+                            const hasProofLink = Boolean(skill.proofUrl);
 
-                          return (
-                            <li
-                              key={skill.id}
-                              className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5"
-                            >
-                              <span className="text-xs font-medium text-[var(--text)]">
-                                {skill.name}
-                              </span>
-                              {skill.level ? (
-                                <span className="rounded-sm border border-[var(--accent)]/20 bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">
-                                  {skill.level}
+                            return (
+                              <Reveal kind="skill" index={index} key={skill.id}>
+                                <span className="skill-chip">
+                                  <TechnologyIcon id={skill.id} />
+                                  <span className="text-[12px] font-medium leading-none">
+                                    {skill.name}
+                                  </span>
+                                  {skill.level && !familiar ? (
+                                    <span className="rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">
+                                      {skill.level}
+                                    </span>
+                                  ) : null}
+                                  {hasProjectLink ? (
+                                    <Link
+                                      href={`/projects/${skill.projectSlug}`}
+                                      className="text-current"
+                                      aria-label={`View project using ${skill.name}`}
+                                    >
+                                      <ArrowUpRight
+                                        className="h-3.5 w-3.5"
+                                        aria-hidden="true"
+                                      />
+                                    </Link>
+                                  ) : hasProofLink ? (
+                                    <a
+                                      href={skill.proofUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-current"
+                                      aria-label={`View proof for ${skill.name}`}
+                                    >
+                                      <ArrowUpRight
+                                        className="h-3.5 w-3.5"
+                                        aria-hidden="true"
+                                      />
+                                    </a>
+                                  ) : null}
                                 </span>
-                              ) : null}
-                              {hasProjectLink ? (
-                                <Link
-                                  href={`/projects/${skill.projectSlug}`}
-                                  className="text-[var(--text-muted)] hover:text-[var(--accent)]"
-                                  aria-label={`View project using ${skill.name}`}
-                                >
-                                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                </Link>
-                              ) : hasProofLink ? (
-                                <a
-                                  href={skill.proofUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[var(--text-muted)] hover:text-[var(--accent)]"
-                                  aria-label={`View proof for ${skill.name}`}
-                                >
-                                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                </a>
-                              ) : null}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </article>
+                              </Reveal>
+                            );
+                          })}
+                        </ul>
+                      </article>
+                    </Reveal>
                   );
                 })}
               </div>
-
-              <p className="mt-4 font-mono text-[11px] text-[var(--text-muted)] lg:hidden">
-                Proficiency key: <span className="text-[var(--accent)]">Familiar</span> — understands
-                basics &amp; syntax.
-              </p>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>

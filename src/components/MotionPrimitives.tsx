@@ -1,45 +1,128 @@
 "use client";
+import { useEffect, useRef, type ReactNode } from "react";
 
-import type { ReactNode } from "react";
-import { motion } from "motion/react";
+// Shared repeating IntersectionObserver for bi-directional scroll reveals.
+// Uses CSS transitions (via data-scroll-state) so reversals interpolate smoothly
+// without snapping or flickering. Content stays visible when JS is unavailable.
+let observer: IntersectionObserver | undefined;
+let count = 0;
 
-const swissEase = [0.22, 1, 0.36, 1] as const;
-
-interface RevealProps {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-  y?: number;
+function applyState(
+  el: HTMLElement,
+  isIntersecting: boolean,
+  rootTop: number,
+  top: number,
+) {
+  if (isIntersecting) {
+    if (el.dataset.scrollState !== "visible") {
+      el.dataset.scrollState = "visible";
+    }
+    return;
+  }
+  const next = top < rootTop ? "exit-above" : "exit-below";
+  if (el.dataset.scrollState !== next) {
+    el.dataset.scrollState = next;
+  }
 }
 
-/**
- * Restrained Swiss-style entrance reveal.
- * Automatically disabled when the user prefers reduced motion (via MotionConfig).
- */
-export function Reveal({ children, delay = 0, className, y = 14 }: RevealProps) {
+function observe(node: HTMLElement) {
+  if (!observer) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          const rootTop = entry.rootBounds?.top ?? 0;
+          applyState(
+            el,
+            entry.isIntersecting && entry.intersectionRatio > 0,
+            rootTop,
+            entry.boundingClientRect.top,
+          );
+        }
+      },
+      {
+        threshold: [0, 0.08],
+        rootMargin: "-6% 0px -6% 0px",
+      },
+    );
+  }
+
+  // Set accurate initial state immediately to avoid flash on mid-page reload.
+  const rect = node.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const inView = rect.bottom > vh * 0.06 && rect.top < vh * 0.94;
+  applyState(node, inView, vh * 0.06, rect.top);
+
+  observer.observe(node);
+  count++;
+  return () => {
+    observer?.unobserve(node);
+    if (--count === 0) {
+      observer?.disconnect();
+      observer = undefined;
+    }
+  };
+}
+
+export function Reveal({
+  children,
+  className,
+  kind = "text",
+  index = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  kind?: "heading" | "card" | "text" | "skill" | "group" | "item";
+  index?: number;
+}) {
+  const ref = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || kind === "group" || !("IntersectionObserver" in window))
+      return;
+    return observe(node);
+  }, [kind]);
+
+  const Tag = kind === "skill" || kind === "item" ? "li" : "div";
+  const delayMs = index ? Math.min(index * 70, 420) : 0;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.45, delay, ease: swissEase }}
+    <Tag
+      ref={(node: HTMLElement | null) => {
+        ref.current = node;
+      }}
+      data-reveal={kind}
       className={className}
     >
-      {children}
-    </motion.div>
+      <div
+        className="entry-motion"
+        style={
+          delayMs
+            ? ({ "--reveal-delay": `${delayMs}ms` } as React.CSSProperties)
+            : undefined
+        }
+      >
+        {children}
+      </div>
+    </Tag>
   );
 }
 
-/** Immediate mount reveal for above-the-fold hero elements. */
-export function HeroReveal({ children, delay = 0, className, y = 12 }: RevealProps) {
+export function HeroReveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay, ease: swissEase }}
-      className={className}
+    <div
+      className={className ? `hero-reveal ${className}` : "hero-reveal"}
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

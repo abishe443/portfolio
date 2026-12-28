@@ -29,7 +29,7 @@ export const portfolioConfig: PortfolioConfig = {
   showExperience: false,
   showAchievements: false,
   showLocation: false,
-  projectsMode: "coming-soon",
+  projectsMode: "showcase",
 };
 
 export const profile = {
@@ -42,20 +42,10 @@ export const profile = {
   careerGoal: "Web Developer",
   primaryFocus: "MERN Stack & UI/UX Design",
 
-  /** Approved hero introduction */
-  introduction:
-    "I'm Abishek Khanal, a Bachelor of Information Technology student building my foundation in web development with the MERN stack and a growing interest in thoughtful UI/UX design.",
-
-  /** Approved About copy — strictly grounded in confirmed facts */
+  introduction: "I’m learning full-stack web development with the MERN stack and exploring how thoughtful UI/UX shapes everyday interactions.",
   about: {
-    lead: "I'm a Bachelor of Information Technology (BIT) student focused on becoming a capable, well-rounded web developer.",
-    paragraphs: [
-      "Right now, I'm building my foundation across full-stack web development—with a particular focus on the MERN stack (MongoDB, Express.js, React, and Node.js)—alongside core programming fundamentals in JavaScript, TypeScript, Python, C, C++, Java, and SQL.",
-      "I also have a growing interest in UI/UX design, because good software should feel clear, accessible, and easy to use—not just work behind the scenes. As I continue my studies, I'm working toward my first real-world projects and opportunities to learn in collaborative environments.",
-    ],
-    /** Leave empty until you want to write your own personal values statement. */
-    personalNotePlaceholder:
-      "Editable placeholder: Add a sentence or two about your personal values, study focus, or what kinds of web problems interest you most.",
+    lead: "I’m a Bachelor of Information Technology student interested in how websites work, from the interface to the database.",
+    paragraphs: ["My coursework covers programming and databases. I’m putting those foundations into practice with React, Node.js and MongoDB."],
   },
 
   /** Approved brand identity tags */
@@ -82,21 +72,20 @@ export const profile = {
    * update `src`, and set `isAvailable: true`.
    */
   avatar: {
-    src: "",
+    src: "/images/profile.jpg",
     alt: "Portrait of Abishek Khanal",
-    isAvailable: false,
+    isAvailable: true,
   },
 
   /**
    * CV / Resume download configuration.
    * To enable downloads: save your PDF to /public/cv/abishek-khanal-cv.pdf
-   * and set `isAvailable: true`.
+   * and rebuild the website.
    */
   cv: {
     filePath: "/cv/abishek-khanal-cv.pdf",
     label: "Download CV",
     placeholderLabel: "CV Coming Soon",
-    isAvailable: false,
   },
 
   /** Public contact and social channels (replace empty strings when ready). */
@@ -104,14 +93,14 @@ export const profile = {
     {
       id: "email",
       label: "Email",
-      value: "",
+      value: "abishekkhanal144@gmail.com",
       placeholderText: "you@example.com (editable placeholder)",
       hrefPrefix: "mailto:",
     },
     {
       id: "github",
       label: "GitHub",
-      value: "",
+      value: "https://github.com/abishe443",
       placeholderText: "github.com/your-username (editable placeholder)",
     },
     {
@@ -120,6 +109,10 @@ export const profile = {
       value: "",
       placeholderText: "linkedin.com/in/your-profile (editable placeholder)",
     },
+    { id: "facebook", label: "Facebook", value: "https://www.facebook.com/abishek.khanal.908" },
+    { id: "instagram", label: "Instagram", value: "https://www.instagram.com/a.bishk/" },
+    { id: "youtube", label: "YouTube", value: "" },
+    { id: "tiktok", label: "TikTok", value: "https://www.tiktok.com/@zoro_.444" },
   ] satisfies ContactChannel[],
 
   footerStatement:
