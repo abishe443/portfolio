@@ -12,7 +12,7 @@ import {
   List,
 } from "lucide-react";
 import { portfolioConfig } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { featuredProjects as projects } from "@/data/projects";
 import { Reveal } from "@/components/MotionPrimitives";
 import { SectionHeader } from "@/components/SectionHeader";
 import { cn, isValidExternalUrl } from "@/lib/utils";
@@ -78,9 +78,9 @@ export function Projects() {
               ) : (
                 /* Full Showcase View — activates automatically once real projects are added */
                 <div className="contents">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-end gap-3">
                     <div
-                      className="flex flex-wrap gap-1.5"
+                      className={technologies.length > 1 ? "flex flex-wrap gap-1.5" : "hidden"}
                       role="group"
                       aria-label="Filter projects by technology"
                     >
@@ -177,42 +177,45 @@ export function Projects() {
                                       sizes="(max-width: 920px) 90vw, 530px"
                                       className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                                     />
+                                    {project.liveUrl && isValidExternalUrl(project.liveUrl) && (
+                                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
+                                        aria-label={`Open ${project.title} in a new tab`}
+                                        className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--accent)]" />
+                                    )}
                                   </div>
                                 </div>
                               </div>
                             )}
                             <div className="min-w-0 p-5 sm:p-7 lg:p-9">
                               <div className="font-mono text-xs tracking-widest text-[var(--accent)] uppercase">
-                                {project.category} &nbsp; / &nbsp; {project.year}
+                                {project.category}{project.year && ` / ${project.year}`}
                               </div>
                               <h3 className="my-3 text-[26px] leading-tight font-semibold tracking-tight lg:text-[30px]">
                                 <Words>{project.title}</Words>
                               </h3>
                               <p className="mb-6 leading-relaxed text-[var(--text-muted)]">
-                                <Words>{project.slug === "developer-console"
-                                  ? "I wanted my portfolio to feel like a tool I use every day. You can browse with the menu or explore it from the keyboard."
-                                  : project.summary}</Words>
+                                <Words>{project.summary}</Words>
                               </p>
-                              {project.slug === "developer-console" && (
-                                <dl className="project-shortcuts text-sm">
-                                  <div>
-                                    <dt><kbd>Ctrl + K</kbd></dt>
-                                    <dd>Search for a section by name.</dd>
-                                  </div>
-                                  <div>
-                                    <dt><code>projects</code></dt>
-                                    <dd>Type this in the terminal to list my work.</dd>
-                                  </div>
+                              {project.highlights && (
+                                <dl className="project-shortcuts mb-5 text-sm">
+                                  {project.highlights.map(([label, detail]) => (
+                                    <div key={label}>
+                                      <dt>{label}</dt>
+                                      <dd>{detail}</dd>
+                                    </div>
+                                  ))}
                                 </dl>
                               )}
-                              <p className="mt-4 mb-6 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
-                                {project.technologies.join(" · ")}
-                              </p>
+                              {project.technologies.length > 0 && (
+                                <p className="mt-4 mb-6 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
+                                  {project.technologies.join(" · ")}
+                                </p>
+                              )}
                               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
                                 {project.liveUrl && isValidExternalUrl(project.liveUrl) && (
                                   <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
                                     className="inline-flex min-h-11 items-center gap-1 rounded-full bg-[var(--accent)] px-4 text-[var(--accent-ink)] hover:underline">
-                                    Live demo <ArrowUpRight size={15} aria-hidden="true" />
+                                    Visit website <ArrowUpRight size={15} aria-hidden="true" />
                                   </a>
                                 )}
                                 {project.sourceUrl && isValidExternalUrl(project.sourceUrl) && (
@@ -221,10 +224,10 @@ export function Projects() {
                                     GitHub <ArrowUpRight size={15} aria-hidden="true" />
                                   </a>
                                 )}
-                                <Link href={`/projects/${project.slug}`}
+                                {project.caseStudy && <Link href={`/projects/${project.slug}`}
                                   className="inline-flex min-h-11 items-center gap-1 hover:text-[var(--accent)]">
                                   Case study <ArrowRight size={15} aria-hidden="true" />
-                                </Link>
+                                </Link>}
                               </div>
                             </div>
                           </article>

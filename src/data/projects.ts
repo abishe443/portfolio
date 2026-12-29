@@ -1,5 +1,11 @@
 import type { Project } from "@/types/portfolio";
 
+type FeaturedProject = Pick<Project, "slug" | "title" | "category" | "summary" | "image" | "imageAlt" | "liveUrl" | "sourceUrl" | "technologies"> & {
+  highlights?: [string, string][];
+  caseStudy?: boolean;
+  year?: string;
+};
+
 export const projects: Project[] = [
   {
     slug: "developer-console",
@@ -28,9 +34,28 @@ export const projects: Project[] = [
     image: "/images/projects/console-studio.png",
     imageAlt:
       "Screenshot of Abishek Khanal's developer console portfolio homepage in dark mode",
-    featured: true,
+    featured: false,
     status: "In Progress",
   },
+];
+
+export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: "nepal-360",
+    title: "NEPAL 360",
+    category: "Travel & culture",
+    summary:
+      "Explore Nepal from the lakes of Pokhara to the peaks of the Himalayas. Browse destination guides or use the interactive map to find places to visit.",
+    image: "/images/projects/nepal-360.png",
+    imageAlt: "NEPAL 360 homepage featuring Manaslu and a selection of destinations",
+    liveUrl: "https://mobile-app-pink-phi.vercel.app/",
+    technologies: [],
+    highlights: [
+      ["Explore", "Browse nature, adventure and culture guides."],
+      ["Map", "Find destinations across Nepal."],
+    ],
+  },
+  ...projects.filter((project) => project.featured).map((project) => ({ ...project, caseStudy: true })),
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
