@@ -1,5 +1,5 @@
 "use client";
-import { interactions, ripple } from "@/lib/interactions";
+import { fadeOnClick, interactions } from "@/lib/interactions";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
 import { useEffect, useRef } from "react";
@@ -217,12 +217,11 @@ export function InteractiveBackground() {
     function press(e: PointerEvent) {
       if (
         !e.isPrimary ||
-        e.button !== 0 ||
+        (e.button !== 0 && e.pointerType !== "touch") ||
         reduce.matches ||
         !(e.target instanceof Element)
       )
         return;
-      ripple(e.target, e.clientX, e.clientY);
       if (e.pointerType !== "mouse") {
         hide();
         touch = true;
@@ -290,6 +289,7 @@ export function InteractiveBackground() {
       velocity = Math.max(-1, Math.min(1, delta / 52));
       if (!frame) frame = requestAnimationFrame(draw);
     }
+    window.addEventListener("click", fadeOnClick, true);
     window.addEventListener("pointerdown", press, { passive: true });
     window.addEventListener("pointerup", lift, { passive: true });
     window.addEventListener("pointercancel", hide, { passive: true });
@@ -305,6 +305,7 @@ export function InteractiveBackground() {
       wave?.dispose();
       clearTimeout(idle);
       window.removeEventListener("resize", repaint);
+      window.removeEventListener("click", fadeOnClick, true);
       window.removeEventListener("pointerdown", press);
       window.removeEventListener("pointerup", lift);
       window.removeEventListener("pointercancel", hide);

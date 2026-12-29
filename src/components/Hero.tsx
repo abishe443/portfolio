@@ -106,7 +106,7 @@ export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
           </p>
 
           {/* Step 6: Water-Wave CTA Buttons */}
-          <div className="stage-actions mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="stage-actions mt-5 flex flex-wrap items-center gap-3">
             <HeroReveal delay={0.38} className="inline-flex">
               <AnimatedButton
                 href="#skills"

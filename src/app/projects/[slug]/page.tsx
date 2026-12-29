@@ -5,6 +5,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { getProjectBySlug, projects } from "@/data/projects";
+import { profile } from "@/data/profile";
+import { buildProjectJsonLd, safeJsonLdStringify } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { isValidExternalUrl } from "@/lib/utils";
@@ -21,11 +23,41 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) {
-    return { title: "Project Not Found" };
+    return {
+      title: "Project Not Found",
+      robots: { index: false, follow: true },
+    };
   }
+  const canonicalPath = `/projects/${project.slug}`;
+  const ogImages = project.image
+    ? [
+        {
+          url: project.image,
+          alt: project.imageAlt ?? `Screenshot of ${project.title}`,
+        },
+      ]
+    : undefined;
+
   return {
     title: project.title,
     description: project.summary,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      title: `${project.title} | ${profile.fullName}`,
+      description: project.summary,
+      url: canonicalPath,
+      siteName: profile.fullName,
+      ...(ogImages ? { images: ogImages } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | ${profile.fullName}`,
+      description: project.summary,
+      ...(ogImages ? { images: [project.image!] } : {}),
+    },
   };
 }
 
@@ -37,8 +69,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const projectJsonLd = buildProjectJsonLd(project);
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLdStringify(projectJsonLd),
+        }}
+      />
       <Navbar />
       <main id="main-content" className="flex-1 border-b border-[var(--border)]">
         <article className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
@@ -103,7 +143,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 fill
                 priority
                 sizes="(max-width: 896px) 100vw, 832px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           ) : null}

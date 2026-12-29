@@ -52,41 +52,37 @@ export function interactions() {
   return { point, reset, end };
 }
 
-export function ripple(target: Element, x: number, y: number) {
-  const host = target.closest<HTMLElement>(
-    "button,.surface-card,.skill-chip,[data-project],a[download],.stage-actions a,.return-top",
+const PRESS_TARGET = [
+  "button",
+  ".surface-card",
+  ".skill-chip",
+  "[data-project]",
+  ".stage-actions a",
+  ".social-links a",
+  "a[download]",
+  "a.return-top",
+  "#resume a",
+  "header nav a",
+  "header a[href='/#contact']",
+  "footer nav a",
+  "a[href^='/projects/']",
+  "[data-wave-container]",
+].join(",");
+
+const fades = new WeakMap<HTMLElement, Animation>();
+
+export function fadeOnClick(event: MouseEvent) {
+  if (!(event.target instanceof Element) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const host = event.target.closest<HTMLElement>(PRESS_TARGET);
+  if (!host || host.matches(":disabled, [aria-disabled='true']")) return;
+
+  fades.get(host)?.cancel();
+  const fade = host.animate(
+    [{ opacity: 1 }, { opacity: 0.86, offset: 0.24 }, { opacity: 1 }],
+    { duration: 650, easing: "ease-out" },
   );
-  if (!host || host.matches(":disabled")) return;
-  const bounds = host.getBoundingClientRect();
-  const size = 2 * Math.hypot(bounds.width, bounds.height);
-  const clip = document.createElement("span"),
-    pulse = document.createElement("span");
-  clip.className = "tap-clip";
-  clip.setAttribute("aria-hidden", "true");
-  pulse.style.cssText =
-    "position:absolute;border-radius:50%;background:currentColor;width:" +
-    size +
-    "px;height:" +
-    size +
-    "px;left:" +
-    (x - bounds.left - size / 2) +
-    "px;top:" +
-    (y - bounds.top - size / 2) +
-    "px";
-  clip.append(pulse);
-  host.append(clip);
-  const animation = pulse.animate(
-    [
-      { transform: "scale(0)", opacity: 0.23 },
-      { transform: "scale(1)", opacity: 0 },
-    ],
-    { duration: 540, easing: "ease-out" },
-  );
-  const reduced = matchMedia("(prefers-reduced-motion:reduce)");
-  const cancel = () => animation.cancel();
-  reduced.addEventListener("change", cancel, { once: true });
-  animation.onfinish = animation.oncancel = () => {
-    reduced.removeEventListener("change", cancel);
-    clip.remove();
-  };
+  fades.set(host, fade);
+  fade.onfinish = () => fades.delete(host);
 }

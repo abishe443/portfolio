@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useEffect,
   useRef,
   type MouseEvent,
   type PointerEvent,
@@ -27,7 +26,7 @@ interface AnimatedButtonProps {
 
 /**
  * Interactive button / anchor with:
- * - Optional smooth water-wave hover & touch effect (direct CSS custom props, zero re-renders)
+ * - Optional smooth water-wave hover effect (direct CSS custom props, zero re-renders)
  * - Optional restrained magnetic pull (max ±3px, fine-pointer desktop only)
  * - Accessible focus states and full prefers-reduced-motion compliance
  */
@@ -47,14 +46,6 @@ export function AnimatedButton({
   ariaLabel,
 }: AnimatedButtonProps) {
   const elRef = useRef<HTMLElement | null>(null);
-  const waveTimerRef = useRef<number>(0);
-
-  useEffect(() => {
-    return () => {
-      window.clearTimeout(waveTimerRef.current);
-    };
-  }, []);
-
   const updatePointerCoords = (event: PointerEvent<HTMLElement>) => {
     const node = elRef.current;
     if (!node) return;
@@ -66,7 +57,7 @@ export function AnimatedButton({
   };
 
   const handlePointerEnter = (event: PointerEvent<HTMLElement>) => {
-    if (!waterWave || disabled) return;
+    if (!waterWave || disabled || event.pointerType === "touch") return;
     updatePointerCoords(event);
     elRef.current?.setAttribute("data-wave", "active");
   };
@@ -76,24 +67,8 @@ export function AnimatedButton({
     updatePointerCoords(event);
   };
 
-  const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
-    if (!waterWave || disabled) return;
-    window.clearTimeout(waveTimerRef.current);
-    updatePointerCoords(event);
-    const node = elRef.current;
-    if (!node) return;
-    node.setAttribute("data-wave", "active");
-    if (event.pointerType === "touch") {
-      // Keep the liquid wave visible smoothly during a touch tap.
-      waveTimerRef.current = window.setTimeout(() => {
-        node.removeAttribute("data-wave");
-      }, 780);
-    }
-  };
-
   const handlePointerLeave = () => {
     if (!waterWave) return;
-    window.clearTimeout(waveTimerRef.current);
     elRef.current?.removeAttribute("data-wave");
   };
 
@@ -113,7 +88,7 @@ export function AnimatedButton({
       }[variant];
 
   const baseClasses = cn(
-    "group relative inline-flex h-10 items-center justify-center gap-2 overflow-hidden rounded-[9px] px-4.5 text-[13.5px] font-semibold tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.975] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer",
+    "group relative inline-flex h-10 items-center justify-center gap-2 overflow-hidden rounded-[9px] px-4.5 text-[13.5px] font-semibold tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer",
     variantClasses,
     className,
   );
@@ -140,7 +115,6 @@ export function AnimatedButton({
         aria-label={ariaLabel}
         onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
-        onPointerDown={handlePointerDown}
         onPointerLeave={handlePointerLeave}
         onPointerCancel={handlePointerLeave}
         onClick={onClick}
@@ -165,7 +139,6 @@ export function AnimatedButton({
       aria-label={ariaLabel}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
-      onPointerDown={handlePointerDown}
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
       onClick={onClick}

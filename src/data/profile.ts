@@ -1,23 +1,32 @@
 import type { ContactChannel, PortfolioConfig } from "@/types/portfolio";
 
+/**
+ * Verified live production URL fallback while custom domain DNS is pending.
+ * Set NEXT_PUBLIC_SITE_URL in your environment (e.g. https://www.abishekkhanal.com.np
+ * once DNS points to Vercel) to override canonical, sitemap, robots, OG, and JSON-LD URLs.
+ */
+const VERIFIED_PRODUCTION_URL = "https://portfolio-seven-phi-41.vercel.app";
+
 export const siteConfig = {
-  /** Public canonical URL read from NEXT_PUBLIC_SITE_URL (never hardcoded to a fake domain). */
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "",
+  /** Public canonical URL read from NEXT_PUBLIC_SITE_URL, falling back to verified live URL. */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    VERIFIED_PRODUCTION_URL,
   language: "en",
   titleTemplate: "%s | Abishek Khanal",
   defaultTitle: "Abishek Khanal — BIT Student & Aspiring Web Developer",
   description:
-    "Personal portfolio of Abishek Khanal, a Bachelor of Information Technology (BIT) student building a foundation in web development with the MERN stack and UI/UX design.",
+    "Personal portfolio of Abishek Khanal, a BIT student at Mahendra Morang Adarsha Multiple Campus learning full-stack MERN web development and UI/UX design.",
   keywords: [
     "Abishek Khanal",
     "BIT Student",
     "Aspiring Web Developer",
-    "Web Development",
     "MERN Stack",
+    "Web Development",
     "UI/UX Design",
-    "Problem Solver",
-    "Lifelong Learner",
-    "Portfolio",
+    "React",
+    "Node.js",
+    "MongoDB",
   ],
 };
 
@@ -72,8 +81,8 @@ export const profile = {
    * update `src`, and set `isAvailable: true`.
    */
   avatar: {
-    src: "/images/profile.jpg",
-    alt: "Portrait of Abishek Khanal",
+    src: "/images/abishek-studio.png",
+    alt: "Portrait of Abishek Khanal against a dark teal backdrop",
     isAvailable: true,
   },
 
@@ -106,8 +115,7 @@ export const profile = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      value: "",
-      placeholderText: "linkedin.com/in/your-profile (editable placeholder)",
+      value: "https://www.linkedin.com/in/abishek-khanal-642293368",
     },
     { id: "facebook", label: "Facebook", value: "https://www.facebook.com/abishek.khanal.908" },
     { id: "instagram", label: "Instagram", value: "https://www.instagram.com/a.bishk/" },

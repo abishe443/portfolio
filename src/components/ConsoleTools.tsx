@@ -254,6 +254,8 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
               <Search size={18} aria-hidden />
             )}
             <input
+              id="console-dialog-input"
+              name={terminal ? "terminal-command" : "command-search"}
               ref={input}
               value={query}
               aria-label={terminal ? "Terminal command" : "Search commands"}

@@ -7,7 +7,7 @@ import Image from "next/image";
 import {
   ArrowUpRight,
   FolderGit2,
-  Github,
+  ArrowRight,
   LayoutGrid,
   List,
 } from "lucide-react";
@@ -44,8 +44,8 @@ export function Projects() {
       className="border-b border-[var(--border)]"
     >
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="min-w-0">
             <SectionHeader
               index="03"
               eyebrow="Projects"
@@ -54,8 +54,8 @@ export function Projects() {
             />
           </div>
 
-          <div className="lg:col-span-8">
-            <div>
+          <div className="contents">
+            <div className="contents">
               {!hasProjects ? (
                 <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-[10px] border-dashed p-4.5">
                   <div className="flex items-center gap-3">
@@ -77,8 +77,8 @@ export function Projects() {
                 </div>
               ) : (
                 /* Full Showcase View — activates automatically once real projects are added */
-                <div>
-                  <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+                <div className="contents">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div
                       className="flex flex-wrap gap-1.5"
                       role="group"
@@ -144,6 +144,7 @@ export function Projects() {
                   ) : (
                     <div
                       className={cn(
+                        "col-span-full min-w-0",
                         viewMode === "grid"
                           ? "grid grid-cols-1 gap-5 sm:grid-cols-2"
                           : "flex flex-col divide-y divide-[var(--border)] rounded-[10px] border border-[var(--border)] bg-[var(--surface-elevated)]",
@@ -152,130 +153,78 @@ export function Projects() {
                       {filteredProjects.map((project) => (
                         <Reveal
                           kind="card"
-                          className="project-wrapper only:col-span-full"
+                          className="project-wrapper min-w-0 only:col-span-full"
                           key={project.slug}
                         >
                           <article
                             data-project=""
-                            className={cn(
-                              "group flex flex-col only:col-span-full transition-transform",
-                              viewMode === "grid"
-                                ? "project-tile surface-card overflow-hidden rounded-[10px]"
-                                : "p-5 hover:bg-[var(--surface)]/50",
-                            )}
+                            className={cn("group overflow-hidden transition-transform",
+                              viewMode === "grid" && "project-tile surface-card rounded-[20px]")}
                           >
-                            {viewMode === "grid" ? (
-                              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
-                                {project.image ? (
-                                  <Image
-                                    src={project.image}
-                                    alt={
-                                      project.imageAlt ??
-                                      `Screenshot of ${project.title}`
-                                    }
-                                    fill
-                                    sizes="(max-width: 640px) 100vw, 360px"
-                                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                                  />
-                                ) : (
-                                  <div className="swiss-grid-pattern flex h-full items-center justify-center font-mono text-xs text-[var(--text-muted)]">
-                                    No screenshot yet
+                            {viewMode === "grid" && project.image && (
+                              <div className="project-preview">
+                                <div className="overflow-hidden rounded-xl border border-[var(--accent-border)]">
+                                  <div aria-hidden="true" className="flex gap-1.5 bg-[var(--surface-solid)] px-4 py-3">
+                                    <span className="size-2 rounded-full bg-[var(--accent)]" />
+                                    <span className="size-2 rounded-full bg-[var(--border-strong)]" />
+                                    <span className="size-2 rounded-full bg-[var(--border-strong)]" />
                                   </div>
-                                )}
+                                  <div className="relative aspect-[16/10] overflow-hidden">
+                                    <Image
+                                      src={project.image}
+                                      alt={project.imageAlt ?? project.title}
+                                      fill
+                                      sizes="(max-width: 920px) 90vw, 530px"
+                                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                                    />
+                                  </div>
+                                </div>
                               </div>
-                            ) : null}
-
-                            <div
-                              className={cn(
-                                "flex flex-1 flex-col",
-                                viewMode === "grid" && "p-5",
-                              )}
-                            >
-                              <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                                <span>{project.category}</span>
-                                <span>{project.year}</span>
+                            )}
+                            <div className="min-w-0 p-5 sm:p-7 lg:p-9">
+                              <div className="font-mono text-xs tracking-widest text-[var(--accent)] uppercase">
+                                {project.category} &nbsp; / &nbsp; {project.year}
                               </div>
-                              <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-[var(--text)]">
-                                <Link
-                                  href={`/projects/${project.slug}`}
-                                  className="hover:text-[var(--accent)]"
-                                >
-                                  <Words>{project.title}</Words>
-                                </Link>
+                              <h3 className="my-3 text-[26px] leading-tight font-semibold tracking-tight lg:text-[30px]">
+                                <Words>{project.title}</Words>
                               </h3>
-                              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                                <Words>{project.summary}</Words>
+                              <p className="mb-6 leading-relaxed text-[var(--text-muted)]">
+                                <Words>{project.slug === "developer-console"
+                                  ? "I wanted my portfolio to feel like a tool I use every day. You can browse with the menu or explore it from the keyboard."
+                                  : project.summary}</Words>
                               </p>
-                              <dl className="mt-4 space-y-3 text-sm">
-                                {[
-                                  ["Problem", project.challenges],
-                                  ["Solution", project.solutions],
-                                  ["What I learned", project.learned],
-                                ].map(
-                                  ([label, value]) =>
-                                    value && (
-                                      <div key={label}>
-                                        <dt className="text-xs font-mono text-[var(--accent)]">
-                                          {label}
-                                        </dt>
-                                        <dd className="mt-1">
-                                          <Words>{value}</Words>
-                                        </dd>
-                                      </div>
-                                    ),
+                              {project.slug === "developer-console" && (
+                                <dl className="project-shortcuts text-sm">
+                                  <div>
+                                    <dt><kbd>Ctrl + K</kbd></dt>
+                                    <dd>Search for a section by name.</dd>
+                                  </div>
+                                  <div>
+                                    <dt><code>projects</code></dt>
+                                    <dd>Type this in the terminal to list my work.</dd>
+                                  </div>
+                                </dl>
+                              )}
+                              <p className="mt-4 mb-6 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
+                                {project.technologies.join(" · ")}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
+                                {project.liveUrl && isValidExternalUrl(project.liveUrl) && (
+                                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 items-center gap-1 rounded-full bg-[var(--accent)] px-4 text-[var(--accent-ink)] hover:underline">
+                                    Live demo <ArrowUpRight size={15} aria-hidden="true" />
+                                  </a>
                                 )}
-                              </dl>
-                              <div className="mt-4 flex flex-wrap gap-1.5">
-                                {project.technologies.map((tech) => (
-                                  <span
-                                    key={tech}
-                                    className="rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--text)]"
-                                  >
-                                    {tech}
-                                  </span>
-                                ))}
-                              </div>
-                              <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-4 text-xs font-medium">
-                                  <Link
-                                    href={`/projects/${project.slug}`}
-                                    className="group/link inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
-                                  >
-                                    <span>Case Study</span>
-                                    <ArrowUpRight
-                                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover/link:translate-x-[1px] group-hover/link:-translate-y-[1px]"
-                                      aria-hidden="true"
-                                    />
-                                  </Link>
-                                {project.liveUrl &&
-                                isValidExternalUrl(project.liveUrl) ? (
-                                  <a
-                                    href={project.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--accent)]"
-                                  >
-                                    <span>Live Demo</span>
-                                    <ArrowUpRight
-                                      className="h-3.5 w-3.5"
-                                      aria-hidden="true"
-                                    />
+                                {project.sourceUrl && isValidExternalUrl(project.sourceUrl) && (
+                                  <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 items-center gap-1 hover:text-[var(--accent)]">
+                                    GitHub <ArrowUpRight size={15} aria-hidden="true" />
                                   </a>
-                                ) : null}
-                                {project.sourceUrl &&
-                                isValidExternalUrl(project.sourceUrl) ? (
-                                  <a
-                                    href={project.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--accent)]"
-                                  >
-                                    <Github
-                                      className="h-3.5 w-3.5"
-                                      aria-hidden="true"
-                                    />
-                                    <span>GitHub</span>
-                                  </a>
-                                ) : null}
+                                )}
+                                <Link href={`/projects/${project.slug}`}
+                                  className="inline-flex min-h-11 items-center gap-1 hover:text-[var(--accent)]">
+                                  Case study <ArrowRight size={15} aria-hidden="true" />
+                                </Link>
                               </div>
                             </div>
                           </article>

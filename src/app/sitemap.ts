@@ -9,18 +9,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   const base = siteConfig.url;
-  const now = new Date();
+  const lastModified = new Date();
 
   return [
     {
-      url: base,
-      lastModified: now,
+      url: `${base}/`,
+      lastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
     ...projects.map((project) => ({
       url: `${base}/projects/${project.slug}`,
-      lastModified: now,
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

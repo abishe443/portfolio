@@ -1,12 +1,11 @@
 import { ConsoleTools } from "@/components/ConsoleTools";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { profile } from "@/data/profile";
+import { profile, siteConfig } from "@/data/profile";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/data/profile";
-import { buildPersonJsonLd } from "@/lib/seo";
+import { buildSiteJsonLd, safeJsonLdStringify } from "@/lib/seo";
 import { isValidExternalUrl } from "@/lib/utils";
 import { themeInitScript } from "@/lib/theme";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -44,24 +43,34 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
+  authors: [{ name: profile.fullName, ...(validSiteUrl ? { url: `${validSiteUrl}/` } : {}) }],
+  creator: profile.fullName,
+  publisher: profile.fullName,
+  category: "portfolio",
   metadataBase: validSiteUrl ? new URL(validSiteUrl) : undefined,
-  alternates: validSiteUrl ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",
     locale: "en_US",
     title: siteConfig.defaultTitle,
     description: siteConfig.description,
-    siteName: "Abishek Khanal",
-    url: validSiteUrl,
+    siteName: profile.fullName,
+    url: validSiteUrl ? `${validSiteUrl}/` : undefined,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteConfig.defaultTitle,
     description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -70,7 +79,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const personJsonLd = buildPersonJsonLd();
+  const siteJsonLd = buildSiteJsonLd();
 
   return (
     <html
@@ -82,7 +91,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(siteJsonLd) }}
         />
       </head>
       <body id="page-start" className="min-h-screen antialiased">
