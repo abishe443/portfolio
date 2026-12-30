@@ -117,7 +117,7 @@ export function buildSiteJsonLd() {
   const graph: Array<Record<string, unknown>> = [person, website, profilePage];
 
   if (featuredProjects.length > 0) {
-    profilePage.hasPart = { "@id": projectsListId };
+    profilePage.mentions = { "@id": projectsListId };
     graph.push({
       "@type": "ItemList",
       "@id": projectsListId,
@@ -185,8 +185,8 @@ export function buildProjectJsonLd(project: Project) {
     name: project.title,
     description: project.summary,
     inLanguage: siteConfig.language,
-    author: { "@id": personId },
-    isPartOf: { "@id": websiteId },
+    author: { "@type": "Person", "@id": personId, name: profile.fullName },
+    isPartOf: { "@type": "WebSite", "@id": websiteId, name: profile.fullName },
     keywords: project.technologies.join(", "),
   };
 

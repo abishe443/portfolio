@@ -1,3 +1,4 @@
+import { buildSiteJsonLd, safeJsonLdStringify } from "@/lib/seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { existsSync } from "node:fs";
@@ -63,6 +64,10 @@ export default function HomePage() {
   const hasCV = existsSync(join(process.cwd(), "public", profile.cv.filePath));
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(buildSiteJsonLd()) }}
+      />
       <Opening />
       <Navbar />
       <main id="main-content" className="flex-1">

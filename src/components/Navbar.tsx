@@ -198,7 +198,6 @@ export function Navbar() {
         <div className="nav-tools flex items-center gap-2.5">
           <button
             className="cmd-trigger"
-            aria-label="Ctrl K — Open command menu"
             aria-keyshortcuts="Control+k Meta+k"
             onClick={() => {
               setMobileOpen(false);
@@ -207,6 +206,7 @@ export function Navbar() {
           >
             <span>Ctrl</span>
             <kbd>K</kbd>
+            <span className="sr-only"> Open command menu</span>
           </button>
           <ThemeToggle />
           <Link

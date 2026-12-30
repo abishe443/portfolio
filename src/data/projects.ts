@@ -61,11 +61,3 @@ export const featuredProjects: FeaturedProject[] = [
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
-
-/** Planned fields shown in the honest "Coming Soon" state without inventing work. */
-export const upcomingProjectBlueprint = [
-  "Full-stack MERN web applications",
-  "Responsive UI/UX interface builds",
-  "API & database integration practice",
-  "Detailed write-ups covering role, challenges, and solutions",
-];

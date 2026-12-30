@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const securityHeaders = [
+  ...(process.env.VERCEL_ENV === "preview"
+    ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+    : []),
+  {
+    key: "Content-Security-Policy",
+    value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+  },
   {
     key: "X-Content-Type-Options",
     value: "nosniff",

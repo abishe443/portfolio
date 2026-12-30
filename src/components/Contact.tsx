@@ -6,11 +6,11 @@ import { profile } from "@/data/profile";
 import { Reveal } from "@/components/MotionPrimitives";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SectionHeader } from "@/components/SectionHeader";
-import { isValidEmail, isValidExternalUrl } from "@/lib/utils";
+import { isValidEmail } from "@/lib/utils";
 
 const FORMSPREE_ENDPOINT =
   process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() ?? "";
-const IS_FORMSPREE_CONFIGURED = isValidExternalUrl(FORMSPREE_ENDPOINT);
+const IS_FORMSPREE_CONFIGURED = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]+$/.test(FORMSPREE_ENDPOINT);
 
 interface FormState {
   name: string;
@@ -175,13 +175,12 @@ export function Contact() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  aria-describedby={
-                    !IS_FORMSPREE_CONFIGURED
-                      ? "formspree-config-notice"
-                      : undefined
-                  }
+                  aria-describedby="contact-privacy"
                   className="mt-6 space-y-5"
                 >
+                  <p id="contact-privacy" className="text-sm text-[var(--text-muted)]">
+                    Formspree processes your details to deliver this message. You can also email me directly.
+                  </p>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -356,16 +355,12 @@ export function Contact() {
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <button
                       type="submit"
-                      disabled={
-                        !IS_FORMSPREE_CONFIGURED || status === "submitting"
-                      }
+                      disabled={status === "submitting"}
                       className="inline-flex h-11 items-center gap-2 rounded-sm bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-ink)] transition-[background-color,transform] duration-150 hover:-translate-y-[1px] hover:bg-[var(--accent-hover)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       <span>
-                        {!IS_FORMSPREE_CONFIGURED
-                          ? "Form Not Configured"
-                          : status === "submitting"
+                        {status === "submitting"
                             ? "Sending..."
                             : "Send Message"}
                       </span>

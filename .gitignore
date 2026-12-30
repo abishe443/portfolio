@@ -27,8 +27,9 @@ yarn-error.log*
 
 # Local env files (keep .env.example committed)
 .env
-.env.local
-.env*.local
+.env.*
+.vercel/
+.lighthouseci/
 !.env.example
 
 # TypeScript

@@ -6,7 +6,6 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./portfolio.css";
-import { buildSiteJsonLd, safeJsonLdStringify } from "@/lib/seo";
 import { isValidExternalUrl } from "@/lib/utils";
 import { themeInitScript } from "@/lib/theme";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -14,21 +13,18 @@ import { InteractiveBackground } from "@/components/InteractiveBackground";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -62,7 +58,7 @@ export const metadata: Metadata = {
     title: siteConfig.defaultTitle,
     description: siteConfig.description,
   },
-  robots: {
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {
@@ -80,7 +76,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const siteJsonLd = buildSiteJsonLd();
 
   return (
     <html
@@ -90,10 +85,6 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(siteJsonLd) }}
-        />
       </head>
       <body id="page-start" className="min-h-screen antialiased">
         <ThemeProvider>
