@@ -1,32 +1,34 @@
 import type { JourneyMilestone } from "@/types/portfolio";
 
-/**
- * Only accurate, non-invented milestones are listed here.
- * Replace `timeframe` labels with confirmed dates/years whenever you prefer.
- */
 export const journey: JourneyMilestone[] = [
   {
-    id: "started-bit",
-    timeframe: "Foundation",
-    title: "Pursuing Bachelor of Information Technology (BIT)",
+    id: "bit",
     phase: "Education",
-    description:
-      "Studying core IT fundamentals, programming concepts (C, C++, Java, Python), and database basics with SQL.",
+    timeframe: "Foundation",
+    title: "Pursuing a Bachelor of Information Technology (BIT)",
   },
   {
-    id: "exploring-mern",
-    timeframe: "Ongoing",
-    title: "Building Web Development Foundations",
+    id: "web",
     phase: "Learning",
-    description:
-      "Getting familiar with HTML5, CSS3, JavaScript, TypeScript, Tailwind CSS, the MERN stack (MongoDB, Express.js, React, Node.js), and UI/UX Design principles.",
+    timeframe: "Ongoing",
+    title: "Building responsive web apps with React, Node.js and MongoDB",
   },
   {
-    id: "portfolio-launch",
-    timeframe: "Current",
-    title: "Launching This Personal Portfolio",
+    id: "nepal-360",
     phase: "Milestone",
-    description:
-      "Establishing an honest, structured space to document my learning journey and showcase future web development projects as I build them.",
+    timeframe: "Live",
+    title: "Launched NEPAL 360 on Vercel",
+  },
+  {
+    id: "cloud",
+    phase: "Cloud computing",
+    timeframe: "Current focus",
+    title: "Exploring cloud infrastructure and automated deployments with GitHub and Vercel",
+  },
+  {
+    id: "video",
+    phase: "Creative work",
+    timeframe: "Ongoing",
+    title: "Practising pacing and visual storytelling through video editing",
   },
 ];

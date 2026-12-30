@@ -90,38 +90,29 @@ export function Skills() {
                   const categorySkills = skills.filter(
                     (skill) => skill.category === category.id,
                   );
-                  const familiar = categorySkills.every(
-                    (s) => s.level === "Familiar",
-                  );
-                  const isDesign = category.id === "design";
+                  const firstLevel = categorySkills[0]?.level;
+                  const sharedLevel = categorySkills.every((s) => s.level === firstLevel)
+                    ? firstLevel : undefined;
                   return (
                     <Reveal
                       key={category.id}
                       kind="card"
                       index={catIdx}
                       className={cn(
-                        visibleCategories.length === 1 ||
-                          category.isCoreStrength
+                        visibleCategories.length % 2 === 1 && catIdx === visibleCategories.length - 1
                           ? "sm:col-span-2"
                           : "",
                       )}
                     >
                       {" "}
                       <article className="surface-card flex flex-col rounded-[10px] p-3.5 h-full">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3
-                            className={cn(
-                              "text-[14.5px] font-semibold tracking-[-0.015em]",
-                              isDesign
-                                ? "text-[var(--accent-secondary)]"
-                                : "text-[var(--text)]",
-                            )}
-                          >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--text)]">
                             <Words>{category.label}</Words>
                           </h3>
-                          {familiar ? (
+                          {sharedLevel ? (
                             <span className="shrink-0 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)]">
-                              Familiar
+                              {sharedLevel}
                             </span>
                           ) : null}
                         </div>
@@ -140,7 +131,7 @@ export function Skills() {
                                   <span className="text-[12px] font-medium leading-none">
                                     {skill.name}
                                   </span>
-                                  {skill.level && !familiar ? (
+                                  {skill.level && !sharedLevel ? (
                                     <span className="rounded-sm border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">
                                       {skill.level}
                                     </span>

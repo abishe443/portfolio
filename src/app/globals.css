@@ -288,6 +288,19 @@ main section h2 {
 .social-links.labels {
   margin-top: 1.15rem;
 }
+#contact .social-links {
+  margin-top: 1rem;
+  gap: clamp(6px, 1.5vw, 12px);
+}
+#contact .social-links a {
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+#contact .social-links svg {
+  width: 18px;
+  height: 18px;
+}
 
 .social-links a {
   position: relative;
@@ -690,11 +703,14 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
   background: transparent;
   border-bottom: 1px solid var(--border);
 }
+#main-content {
+  --copy: color-mix(in srgb, var(--text) 32%, var(--text-muted));
+}
 .stage-inner {
   position: relative;
   max-width: 72rem;
   margin: auto;
-  padding: clamp(32px, 4.5svh, 48px) 32px 58px;
+  padding: clamp(32px, 4.5svh, 48px) 32px 66px;
   min-height: clamp(450px, 57svh, 540px);
   display: grid;
   grid-template-columns: 52% min(26%, 24.5vw, clamp(208px, 34svh, 278px));
@@ -708,6 +724,7 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
   max-width: 560px;
 }
 .stage .student-role {
+  text-wrap: balance;
   margin-bottom: 14px;
   letter-spacing: 0.012em;
 }
@@ -727,9 +744,9 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
 .stage-intro {
   font-size: clamp(0.95rem, 1.08vw, 1.03rem);
   line-height: 1.62;
-  max-width: 44ch;
+  max-width: 53ch;
   text-wrap: pretty;
-  color: var(--text-muted);
+  color: var(--copy);
 }
 /* Refined Hero water-wave CTA buttons */
 .stage-actions .water-cta {
@@ -1015,7 +1032,7 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
 @media (max-width: 1000px) {
   .stage-inner {
     min-height: auto;
-    padding: 32px 32px 52px;
+    padding: 32px 32px 66px;
     grid-template-columns: minmax(0, 56%) min(29%, 248px);
     gap: clamp(40px, 6vw, 60px);
   }
@@ -1619,6 +1636,80 @@ html:has(.console-box[open]) {
   margin: 8px 0;
 }
 
+.focus-path {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  text-align: center;
+}
+.focus-path li {
+  position: relative;
+  width: 28%;
+}
+.focus-path svg {
+  margin-inline: auto;
+  max-width: 100%;
+}
+.focus-path li + li::before,
+.focus-path li + li::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+}
+.focus-path li + li::before {
+  top: 44px;
+  width: 28%;
+  border-top: 1px dashed var(--border-strong);
+}
+.focus-path li + li::after {
+  top: 41px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .focus-path li {
+    --step-delay: 0ms;
+  }
+  .focus-path li:nth-child(2) {
+    --step-delay: 720ms;
+  }
+  .focus-path li:nth-child(3) {
+    --step-delay: 1440ms;
+  }
+  [data-scroll-state="visible"] .focus-path svg g {
+    animation: path-lift 5s ease-in-out calc(450ms + var(--step-delay)) infinite;
+  }
+  [data-scroll-state="visible"] .focus-path li + li .path-signal {
+    position: absolute;
+    top: 42px;
+    right: 126%;
+    width: 26%;
+    height: 5px;
+    background: radial-gradient(circle at calc(100% - 3px) center, currentColor 2.5px, transparent 3px);
+    opacity: 0;
+    animation: path-send 5s ease-in-out var(--step-delay) infinite;
+  }
+  .focus-path svg {
+    transition: transform 320ms ease;
+  }
+  .focus-path li:is(:hover, :active) svg {
+    transform: translateY(-4px) scale(1.07);
+  }
+}
+@keyframes path-lift {
+  0%, 20%, 100% { translate: 0 0; }
+  9% { translate: 0 -7px; }
+}
+@keyframes path-send {
+  0%, 12%, 100% { opacity: 0; }
+  3%, 8% { opacity: 1; }
+  0% { transform: translateX(0); }
+  12%, 100% { transform: translateX(100%); }
+}
 .project-preview {
   display: grid;
   align-content: center;
@@ -1768,6 +1859,57 @@ html:has(.console-box[open]) {
   }
 }
 
+.learning-track > li {
+  position: relative;
+  padding-left: clamp(26px, 3vw, 36px);
+  --phase: var(--accent);
+  --step-delay: 0ms;
+}
+.learning-track > .journey-bit { --phase: var(--accent-tertiary); }
+.learning-track > .journey-nepal-360,
+.learning-track > .journey-video { --phase: var(--accent-secondary); }
+.learning-track > li:not(:last-child) {
+  padding-bottom: 19px;
+}
+.learning-track > li:nth-child(2) { --step-delay: 320ms; }
+.learning-track > li:nth-child(3) { --step-delay: 640ms; }
+.learning-track > li:nth-child(4) { --step-delay: 960ms; }
+.learning-track > li:nth-child(5) { --step-delay: 1280ms; }
+.learning-track > li::before,
+.learning-track > li::after {
+  content: "";
+  position: absolute;
+}
+.learning-track > li::before {
+  left: 6px;
+  top: 11px;
+  height: 100%;
+  width: 1px;
+  transform-origin: top;
+  background: linear-gradient(var(--phase), var(--accent));
+}
+.learning-track > li:last-child::before {
+  height: calc(100% - 14px);
+  background: linear-gradient(var(--phase), transparent);
+}
+.learning-track > li::after {
+  left: 1px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--phase);
+}
+@keyframes journey-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes journey-node {
+  0% { opacity: 0; transform: scale(.5); }
+  55% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 1; transform: scale(1); }
+}
 [data-reveal="group"] > .entry-motion {
   display: contents;
 }
@@ -1799,8 +1941,21 @@ html:has(.console-box[open]) {
     opacity: 0;
     transform: translate3d(0, -20px, 0) scale(var(--reveal-exit-scale, 1));
   }
-  [data-reveal="heading"] {
-    --reveal-exit-scale: 1;
+  [data-reveal="heading"][data-scroll-state^="exit-"] > .entry-motion {
+    transform: translate3d(clamp(-72px, -6vw, -24px), 0, 0);
+    transition: none;
+  }
+  [data-reveal="heading"][data-scroll-state="visible"] > .entry-motion {
+    transition: transform 1150ms cubic-bezier(.2,.75,.25,1), opacity 780ms ease-out;
+  }
+  .learning-track > li[data-scroll-state^="exit-"]::before {
+    transform: scaleY(0);
+  }
+  .learning-track > li[data-scroll-state="visible"]::before {
+    animation: journey-draw 360ms ease-in-out var(--step-delay) backwards;
+  }
+  .learning-track > li[data-scroll-state="visible"]::after {
+    animation: journey-node 480ms ease-out var(--step-delay) backwards;
   }
   [data-reveal="card"] {
     --reveal-exit-scale: 0.985;

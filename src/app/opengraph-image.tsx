@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Abishek Khanal — BIT Student & Aspiring Web Developer";
+  "Abishek Khanal — BIT Student | Aspiring Cloud & Full-Stack Developer";
 export const size = {
   width: 1200,
   height: 630,
@@ -95,13 +95,13 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: 34,
+              fontSize: 31,
               fontWeight: 500,
               color: "#CBD5E1",
               letterSpacing: "-0.015em",
             }}
           >
-            BIT Student &amp; Aspiring Web Developer
+            BIT Student | Aspiring Cloud &amp; Full-Stack Developer
           </div>
         </div>
 
@@ -118,13 +118,11 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: 22, color: "#E2E8F0" }}>
-            <span>React</span>
+            <span>Cloud Computing</span>
             <span style={{ color: "#22D3EE" }}>·</span>
-            <span>Node.js</span>
+            <span>MERN Stack</span>
             <span style={{ color: "#22D3EE" }}>·</span>
-            <span>MongoDB</span>
-            <span style={{ color: "#22D3EE" }}>·</span>
-            <span>UI/UX Design</span>
+            <span>Video Editing</span>
           </div>
           <div style={{ color: "#94A3B8", fontSize: 20 }}>
             portfolio-seven-phi-41.vercel.app

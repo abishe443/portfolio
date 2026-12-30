@@ -1,3 +1,5 @@
+import { Cloud, CloudUpload, Film, Clapperboard, Scissors, Orbit } from "lucide-react";
+
 export function TechnologyIcon({ id }: { id: string }) {
   const baseProps = {
     width: 17,
@@ -8,6 +10,20 @@ export function TechnologyIcon({ id }: { id: string }) {
   };
 
   switch (id) {
+    case "antigravity":
+      return <Orbit {...baseProps} />;
+    case "vercel":
+      return <svg {...baseProps} fill="currentColor"><path d="M12 2 24 22H0Z" /></svg>;
+    case "cloud-basics":
+      return <Cloud {...baseProps} />;
+    case "deployment":
+      return <CloudUpload {...baseProps} />;
+    case "editing":
+      return <Film {...baseProps} />;
+    case "storytelling":
+      return <Clapperboard {...baseProps} />;
+    case "pacing":
+      return <Scissors {...baseProps} />;
     case "html5":
       return (
         <svg {...baseProps} fill="currentColor" fillRule="evenodd">
@@ -27,16 +43,6 @@ export function TechnologyIcon({ id }: { id: string }) {
           <path
             fill="white"
             d="M15.4 17.6c.4.65.92 1.13 1.84 1.13.78 0 1.27-.39 1.27-.92 0-.64-.5-.87-1.36-1.24l-.47-.2c-1.35-.57-2.24-1.3-2.24-2.82 0-1.4 1.07-2.47 2.74-2.47 1.19 0 2.04.41 2.66 1.5l-1.46.93c-.32-.57-.67-.8-1.2-.8-.55 0-.9.35-.9.8 0 .56.35.78 1.15 1.13l.47.2c1.58.68 2.48 1.37 2.48 2.93 0 1.68-1.32 2.6-3.09 2.6-1.73 0-2.85-.82-3.4-1.9l1.51-.87Zm-7.43.16c.29.52.56.96 1.2.96.62 0 1-.24 1-1.17v-6.33h1.87v6.36c0 1.93-1.13 2.8-2.78 2.8-1.49 0-2.35-.77-2.79-1.7l1.5-.92Z"
-          />
-        </svg>
-      );
-    case "typescript":
-      return (
-        <svg {...baseProps}>
-          <rect width="24" height="24" rx="3" fill="currentColor" />
-          <path
-            fill="white"
-            d="M13.5 12.6H11v7.6H9.08v-7.6H6.57V11h6.93v1.6Zm1.28 5.26c.42.3.99.54 1.62.54.68 0 1.12-.29 1.12-.75 0-.43-.33-.67-1.18-1.01-1.25-.49-2.06-1.18-2.06-2.44 0-1.4 1.15-2.44 2.96-2.44.89 0 1.56.2 2.04.46l-.48 1.51a3.2 3.2 0 0 0-1.58-.42c-.66 0-1.02.31-1.02.68 0 .45.39.66 1.28 1.01 1.32.51 1.96 1.24 1.96 2.47 0 1.39-1.09 2.52-3.17 2.52-.97 0-1.88-.25-2.37-.57l.38-1.56Z"
           />
         </svg>
       );
@@ -66,31 +72,10 @@ export function TechnologyIcon({ id }: { id: string }) {
           />
         </svg>
       );
-    case "tailwindcss":
-      return (
-        <svg {...baseProps} fill="currentColor" fillRule="evenodd">
-          <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35C8.39 16.85 9.5 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12Z" />
-        </svg>
-      );
     case "nodejs":
       return (
         <svg {...baseProps} fill="currentColor" fillRule="evenodd">
           <path d="M11.998 1.2a1.7 1.7 0 0 0-.85.228L2.88 6.2a1.7 1.7 0 0 0-.85 1.472v9.54a1.7 1.7 0 0 0 .85 1.472l8.268 4.772a1.7 1.7 0 0 0 1.7 0l8.268-4.772a1.7 1.7 0 0 0 .85-1.472v-9.54a1.7 1.7 0 0 0-.85-1.472L12.848 1.428a1.7 1.7 0 0 0-.85-.228Zm0 3.28 6.08 3.51v7.02l-6.08 3.51-6.08-3.51V7.99l6.08-3.51Z" />
-        </svg>
-      );
-    case "expressjs":
-      return (
-        <svg
-          {...baseProps}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M4 17 10 7l6 10" />
-          <path d="m14 7 6 10" />
-          <path d="M14 17 20 7" />
         </svg>
       );
     case "mongodb":
@@ -105,19 +90,6 @@ export function TechnologyIcon({ id }: { id: string }) {
           <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
           <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5" />
           <path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" />
-        </svg>
-      );
-    case "python":
-      return (
-        <svg {...baseProps}>
-          <path
-            fill="currentColor"
-            d="M11.9 2c-3.9 0-3.65 1.7-3.65 1.7v1.76h3.72v.53H6.74S4 5.68 4 9.7c0 4.02 2.38 3.88 2.38 3.88h1.42v-1.87s-.08-2.38 2.34-2.38h4.03s2.26.04 2.26-2.18V3.78S16.77 2 11.9 2Zm-2.2 1.3a.72.72 0 1 1 0 1.44.72.72 0 0 1 0-1.44Z"
-          />
-          <path
-            fill="currentColor"
-            d="M12.1 22c3.9 0 3.65-1.7 3.65-1.7v-1.76h-3.72v-.53h5.23S20 18.32 20 14.3c0-4.02-2.38-3.88-2.38-3.88H16.2v1.87s.08 2.38-2.34 2.38H9.83s-2.26-.04-2.26 2.18v3.37S7.23 22 12.1 22Zm2.2-1.3a.72.72 0 1 1 0-1.44.72.72 0 0 1 0 1.44Z"
-          />
         </svg>
       );
     case "c":
@@ -182,16 +154,6 @@ export function TechnologyIcon({ id }: { id: string }) {
           <path d="M17.5 1.5 8.9 9.3 3.9 5.5 1.8 6.8 6.3 12l-4.5 5.2 2.1 1.3 5-3.8 8.6 7.8 4.7-2.2V3.7L17.5 1.5Zm0 5.3v10.4L11.2 12l6.3-5.2Z" />
         </svg>
       );
-    case "postman":
-      return (
-        <svg {...baseProps}>
-          <circle cx="12" cy="12" r="10.5" fill="currentColor" />
-          <path
-            fill="white"
-            d="M15.8 7.6 9.3 13.7l2 1.6 4.5-7.7Zm-5.1 7.1-1.9 2.5 3.2-1.1-1.3-1.4Z"
-          />
-        </svg>
-      );
     case "figma":
       return (
         <svg {...baseProps}>
@@ -210,21 +172,6 @@ export function TechnologyIcon({ id }: { id: string }) {
             fill="currentColor"
             d="M8 15.33h4v3.34A3.33 3.33 0 1 1 8 15.33Z"
           />
-        </svg>
-      );
-    case "ui-ux":
-      return (
-        <svg
-          {...baseProps}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
-          <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
-          <rect x="3" y="13.5" width="18" height="7.5" rx="1.5" />
         </svg>
       );
     default:

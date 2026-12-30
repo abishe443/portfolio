@@ -9,8 +9,9 @@ export type SkillCategoryId =
   | "backend"
   | "database"
   | "programming"
+  | "cloud"
+  | "video"
   | "tools"
-  | "design"
   | "interpersonal";
 
 export interface SkillItem {
@@ -85,8 +86,7 @@ export interface JourneyMilestone {
   /** Honest label such as "Current", "Ongoing", or a confirmed year once added. */
   timeframe: string;
   title: string;
-  phase: "Education" | "Learning" | "Milestone";
-  description: string;
+  phase: "Education" | "Learning" | "Milestone" | "Cloud computing" | "Creative work";
 }
 
 export interface ExperienceItem {

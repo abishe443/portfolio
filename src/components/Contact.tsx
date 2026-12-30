@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Send, Copy, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/MotionPrimitives";
+import { SocialLinks } from "@/components/SocialLinks";
 import { SectionHeader } from "@/components/SectionHeader";
 import { isValidEmail, isValidExternalUrl } from "@/lib/utils";
 
@@ -133,7 +134,7 @@ export function Contact() {
               index="06"
               eyebrow="Contact"
               title="Get in Touch"
-              description="Have a question or a project idea? Let’s talk."
+              description="Working on a web app, exploring cloud tools or editing a video? I’d love to hear about your project and learn together."
               headingId="contact-heading"
             />
           </div>
@@ -169,6 +170,7 @@ export function Contact() {
                   </span>
                 </div>
               )}
+              <SocialLinks mode="icons" />
               {IS_FORMSPREE_CONFIGURED && (
                 <form
                   onSubmit={handleSubmit}

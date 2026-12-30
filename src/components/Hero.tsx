@@ -95,14 +95,11 @@ export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
           {/* Step 4: Subtitle & stack line */}
           <HeroReveal delay={0.28}>
             <p className="stage-intro">
-              <Words>
-                I’m learning full-stack web development with the MERN stack and
-                exploring UI/UX design.
-              </Words>
+              <Words>{profile.introduction}</Words>
             </p>
           </HeroReveal>
-          <p className="type-skills font-mono text-xs mt-3 text-[var(--accent)]">
-            <Typed text="React · Node.js · MongoDB" start={460} step={12} />
+          <p className="type-skills text-balance font-mono text-xs mt-3 text-[var(--accent)]">
+            <Typed text={profile.primaryFocus} start={460} step={12} />
           </p>
 
           {/* Step 6: Water-Wave CTA Buttons */}
