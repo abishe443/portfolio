@@ -40,37 +40,15 @@ const positionIntro = `(() => {
       pos.word.style.setProperty("--ratio", pos.ratio);
     }
   }
-  // Keep the signature and its landing targets on the same clock. On cold
-  // loads the first few frames can be occupied by layout and hydration.
-  const root = document.documentElement;
+  // CSS starts immediately. Only update the landing coordinates while
+  // the name is still centered, never during the flight.
   const start = performance.now();
-  let previous = 0;
-  let smooth = 0;
-  let frame = 0;
-  function begin() {
-    window.removeEventListener("portfolio-intro-ready", ready);
-    cancelAnimationFrame(frame);
-    clearTimeout(deadline);
-    root.removeAttribute("data-intro-pending");
-    if (intro.isConnected) measure();
-  }
-  function tick(time) {
-    smooth = previous && time - previous < 36 && performance.now() - time < 36 ? smooth + 1 : 0;
-    previous = time;
-    if (!intro.isConnected || smooth >= 2 || performance.now() - start >= 450) begin();
-    else frame = requestAnimationFrame(tick);
-  }
-  function ready() {
-    frame = requestAnimationFrame(tick);
-  }
-  // Never wait indefinitely for the client bundle on slow connections.
-  const deadline = setTimeout(begin, 450);
-  root.setAttribute("data-intro-pending", "");
-  window.addEventListener("portfolio-intro-ready", ready, { once: true });
-  // Refine fallback font metrics only before the name starts moving.
-  document.fonts.ready.then(() => {
-    if (!root.hasAttribute("data-intro-pending") &&
-        performance.now() - start < 1250 && intro.isConnected) measure();
+  requestAnimationFrame(() => {
+    if (!intro.isConnected) return;
+    measure();
+    document.fonts.ready.then(() => {
+      if (intro.isConnected && performance.now() - start < 700) measure();
+    });
   });
 })();`;
 

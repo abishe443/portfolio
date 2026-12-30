@@ -33,7 +33,6 @@ export function Opening() {
     const resize = () => {
       if (window.innerWidth !== width) skip();
     };
-    window.dispatchEvent(new Event("portfolio-intro-ready"));
     const events = ["keydown", "pointerdown", "wheel", "focusin", "scroll", "hashchange"];
     window.addEventListener("resize", resize);
     events.forEach(event => window.addEventListener(event, skip, { passive: true }));
