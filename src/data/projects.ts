@@ -30,7 +30,7 @@ export const projects: Project[] = [
     learned:
       "A single theme change triggered 198 canvas strokes. Measuring them showed where to cut unnecessary work.",
     sourceUrl: "https://github.com/abishe443/portfolio",
-    liveUrl: "https://portfolio-seven-phi-41.vercel.app",
+    liveUrl: "https://www.abishekkhanal.com.np",
     image: "/images/projects/console-studio.png",
     imageAlt:
       "Screenshot of Abishek Khanal's developer console portfolio homepage in dark mode",

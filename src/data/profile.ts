@@ -1,11 +1,11 @@
 import type { ContactChannel, PortfolioConfig } from "@/types/portfolio";
 
 /**
- * Verified live production URL fallback while custom domain DNS is pending.
- * Set NEXT_PUBLIC_SITE_URL in your environment (e.g. https://www.abishekkhanal.com.np
- * once DNS points to Vercel) to override canonical, sitemap, robots, OG, and JSON-LD URLs.
+ * Verified live production domain.
+ * Set NEXT_PUBLIC_SITE_URL in your environment to override canonical, sitemap,
+ * robots, Open Graph, and JSON-LD URLs.
  */
-const VERIFIED_PRODUCTION_URL = "https://portfolio-seven-phi-41.vercel.app";
+const VERIFIED_PRODUCTION_URL = "https://www.abishekkhanal.com.np";
 
 export const siteConfig = {
   /** Public canonical URL read from NEXT_PUBLIC_SITE_URL, falling back to verified live URL. */

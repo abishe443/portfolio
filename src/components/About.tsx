@@ -49,7 +49,7 @@ export function About() {
           <div data-project="" className="surface-card grid items-center gap-5 rounded-[20px] px-4 py-6 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
             <div>
               <h3 className="text-[clamp(1.5rem,6.8vw,2.375rem)] leading-[1.12] font-bold tracking-[-0.04em]">
-                <Words>Building for the web.</Words><br />
+                <Words>Building for the web.</Words>{" "}<br />
                 <span className="text-[var(--accent)]"><Words>Learning the cloud.</Words></span>
               </h3>
               <p className="mt-4 text-[15px] leading-relaxed text-[var(--copy)] sm:text-base">

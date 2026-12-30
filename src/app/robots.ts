@@ -8,10 +8,19 @@ export default function robots(): MetadataRoute.Robots {
     : undefined;
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "Claude-SearchBot",
+          "PerplexityBot",
+          "*",
+        ],
+        allow: "/",
+      },
+    ],
     ...(validBase
       ? {
           host: validBase,

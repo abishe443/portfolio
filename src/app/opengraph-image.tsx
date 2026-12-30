@@ -130,7 +130,7 @@ export default function OpenGraphImage() {
             <span>Video Editing</span>
           </div>
           <div style={{ color: "#94A3B8", fontSize: 20 }}>
-            portfolio-seven-phi-41.vercel.app
+            www.abishekkhanal.com.np
           </div>
         </div>
       </div>

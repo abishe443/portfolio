@@ -1,5 +1,6 @@
 import { education } from "@/data/education";
 import { profile, siteConfig } from "@/data/profile";
+import { featuredProjects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { isValidExternalUrl } from "@/lib/utils";
 import type { Project } from "@/types/portfolio";
@@ -13,14 +14,16 @@ function getBaseUrl(): string | undefined {
 }
 
 /**
- * Builds Schema.org @graph (Person + WebSite + ProfilePage) strictly from verified,
- * public fields present in this repository. Empty placeholders are always omitted.
+ * Builds Schema.org @graph (Person + WebSite + ProfilePage + featured ItemList)
+ * strictly from verified, public fields in this repository.
+ * Empty placeholders are always omitted.
  */
 export function buildSiteJsonLd() {
   const baseUrl = getBaseUrl();
   const personId = baseUrl ? `${baseUrl}/#person` : "#person";
   const websiteId = baseUrl ? `${baseUrl}/#website` : "#website";
   const pageId = baseUrl ? `${baseUrl}/#profilepage` : "#profilepage";
+  const projectsListId = baseUrl ? `${baseUrl}/#projects-list` : "#projects-list";
 
   const sameAs = profile.contactChannels
     .filter(
@@ -30,7 +33,8 @@ export function buildSiteJsonLd() {
 
   const knowsAbout = Array.from(
     new Set([
-      "Web Development",
+      "Cloud Computing",
+      "Full-Stack Web Development",
       "MERN Stack",
       ...skills
         .filter((skill) => skill.category !== "interpersonal")
@@ -110,9 +114,55 @@ export function buildSiteJsonLd() {
     profilePage.url = `${baseUrl}/`;
   }
 
+  const graph: Array<Record<string, unknown>> = [person, website, profilePage];
+
+  if (featuredProjects.length > 0) {
+    profilePage.hasPart = { "@id": projectsListId };
+    graph.push({
+      "@type": "ItemList",
+      "@id": projectsListId,
+      name: "Featured Work",
+      numberOfItems: featuredProjects.length,
+      itemListElement: featuredProjects.map((project, index) => {
+        const itemUrl =
+          project.liveUrl && isValidExternalUrl(project.liveUrl)
+            ? project.liveUrl
+            : baseUrl
+              ? `${baseUrl}/projects/${project.slug}`
+              : undefined;
+
+        const work: Record<string, unknown> = {
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.summary,
+          author: { "@id": personId },
+        };
+
+        if (itemUrl) {
+          work.url = itemUrl;
+        }
+        if (baseUrl && project.image) {
+          work.image = `${baseUrl}${project.image}`;
+        }
+        if (project.year) {
+          work.dateCreated = project.year;
+        }
+        if (project.technologies.length > 0) {
+          work.keywords = project.technologies.join(", ");
+        }
+
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: work,
+        };
+      }),
+    });
+  }
+
   return {
     "@context": "https://schema.org",
-    "@graph": [person, website, profilePage],
+    "@graph": graph,
   };
 }
 

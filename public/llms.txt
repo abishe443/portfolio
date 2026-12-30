@@ -1,0 +1,29 @@
+# Abishek Khanal — Personal Portfolio
+
+> BIT Student at Mahendra Morang Adarsha Multiple Campus (Biratnagar, Morang, Nepal) aspiring to become a Cloud & Full-Stack Developer, with interests in the MERN stack, cloud deployment, and video editing.
+
+## Key Information
+- Name: Abishek Khanal
+- Role: BIT Student | Aspiring Cloud & Full-Stack Developer
+- Education: Bachelor of Information Technology (BIT), Mahendra Morang Adarsha Multiple Campus, Biratnagar, Morang, Nepal (In Progress)
+- Earlier Education: +2 Science (Sushma Godawari College, Itahari); Secondary School (Safal Siddhartha Academy, Sundarharaicha-5, Morang)
+- Focus: Cloud Computing, MERN Stack (React, Node.js, MongoDB), Video Editing
+
+## Skills (Confirmed Levels Only)
+- Currently Learning: Cloud Fundamentals, Vercel, Web Deployment
+- Familiar: HTML5, CSS3, JavaScript, React, Node.js, MongoDB, SQL, C, C++, Java, Antigravity, Git, GitHub, VS Code, Figma, Video Editing, Visual Storytelling, Cuts & Pacing
+- Core Strengths: Problem Solving, Communication, Teamwork & Collaboration, Critical Thinking, Adaptability
+
+## Featured Projects & Pages
+- [Portfolio Home](https://www.abishekkhanal.com.np/): Overview, skills, education, learning timeline, résumé, and contact details.
+- [NEPAL 360](https://mobile-app-pink-phi.vercel.app/): Travel & culture guide exploring Nepal from Pokhara to the Himalayas with an interactive map.
+- [Developer Console Portfolio Case Study](https://www.abishekkhanal.com.np/projects/developer-console): Case study detailing keyboard navigation, terminal commands, and performance profiling.
+- [Sitemap](https://www.abishekkhanal.com.np/sitemap.xml)
+
+## Verified Profiles
+- Email: mailto:abishekkhanal144@gmail.com
+- GitHub: https://github.com/abishe443
+- LinkedIn: https://www.linkedin.com/in/abishek-khanal-642293368
+- Facebook: https://www.facebook.com/abishek.khanal.908
+- Instagram: https://www.instagram.com/a.bishk/
+- TikTok: https://www.tiktok.com/@zoro_.444
