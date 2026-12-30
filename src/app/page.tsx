@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { profile, siteConfig } from "@/data/profile";
 import { Navbar } from "@/components/Navbar";
+import { Opening } from "@/components/Opening";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
@@ -31,6 +32,7 @@ export default function HomePage() {
   const hasCV = existsSync(join(process.cwd(), "public", profile.cv.filePath));
   return (
     <div className="flex min-h-screen flex-col">
+      <Opening />
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
