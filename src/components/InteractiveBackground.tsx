@@ -40,7 +40,14 @@ export function InteractiveBackground() {
             paint();
         });
     };
-    paint();
+    // Split the one-time canvas work across frames while the intro covers it.
+    let rearFrame = 0;
+    if (document.querySelector(".opening") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      width = innerWidth;
+      height = innerHeight;
+      paintField(canvas, 0);
+      rearFrame = requestAnimationFrame(() => paintField(back, 1));
+    } else paint();
     window.addEventListener("resize", repaint);
     const enabled = matchMedia(
       "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
@@ -64,14 +71,16 @@ export function InteractiveBackground() {
       last = scrollY,
       uPos = 0.5,
       vPos = 0.5;
+    let attempted = false;
     function prepare() {
+      if (attempted || !surface || !photo || !enabled.matches) return;
       if (document.querySelector(".opening, [data-theme-toggle][aria-busy]")) {
         clearTimeout(idle);
         idle = window.setTimeout(prepare, 260);
         return;
       }
-      if (!surface || !photo || !photo.naturalWidth || !enabled.matches || wave)
-        return;
+      if (!photo.naturalWidth) return;
+      attempted = true;
       surface.width = Math.min(
         408,
         Math.round(surface.clientWidth * devicePixelRatio),
@@ -82,7 +91,14 @@ export function InteractiveBackground() {
       wave = portraitWave(surface, photo);
     }
     // Shader compilation can stall the final frames of the opening.
-    let idle = window.setTimeout(prepare, document.querySelector(".opening") ? 3200 : 1100);
+    let idle: number | undefined;
+    let idleCallback: number | undefined;
+    if (surface && enabled.matches) {
+      idle = window.setTimeout(() => {
+        if (window.requestIdleCallback) idleCallback = window.requestIdleCallback(prepare);
+        else prepare();
+      }, document.querySelector(".opening") ? 3200 : 1100);
+    }
     let previous = 0,
       slowFrames = 0;
 
@@ -302,7 +318,9 @@ export function InteractiveBackground() {
     enabled.addEventListener("change", hide);
     return () => {
       hide();
+      cancelAnimationFrame(rearFrame);
       cancelAnimationFrame(resizeFrame);
+      if (idleCallback !== undefined) window.cancelIdleCallback(idleCallback);
       wave?.dispose();
       clearTimeout(idle);
       window.removeEventListener("resize", repaint);

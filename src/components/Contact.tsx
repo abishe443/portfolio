@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Send, Copy, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -25,6 +25,7 @@ export function Contact() {
   const email = profile.contactChannels.find(
     (channel) => channel.id === "email",
   )?.value;
+  const sending = useRef(false);
   const [notice, setNotice] = useState("");
   async function copyEmail() {
     if (!email) return;
@@ -62,13 +63,7 @@ export function Contact() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!IS_FORMSPREE_CONFIGURED) {
-      setStatus("error");
-      setStatusMessage(
-        "This contact form is not configured yet. Set NEXT_PUBLIC_FORMSPREE_ENDPOINT in your environment variables to enable real submissions.",
-      );
-      return;
-    }
+    if (!IS_FORMSPREE_CONFIGURED || sending.current) return;
 
     const validationErrors = validate(form);
     setErrors(validationErrors);
@@ -80,11 +75,16 @@ export function Contact() {
       return;
     }
 
+    sending.current = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     setStatus("submitting");
     setStatusMessage("");
 
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
+        signal: controller.signal,
+        redirect: "error",
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -99,13 +99,8 @@ export function Contact() {
       });
 
       if (!response.ok) {
-        const payload = await response.json().catch(() => null);
-        const remoteMessage =
-          payload && Array.isArray(payload.errors) && payload.errors[0]?.message
-            ? String(payload.errors[0].message)
-            : "Your message could not be sent right now. Please try again later.";
         setStatus("error");
-        setStatusMessage(remoteMessage);
+        setStatusMessage("Delivery failed. Please try again or email me directly.");
         return;
       }
 
@@ -116,8 +111,11 @@ export function Contact() {
     } catch {
       setStatus("error");
       setStatusMessage(
-        "A network error prevented sending your message. Please check your connection and try again.",
+        "Delivery could not be confirmed. Your message is still here. Please check your connection or email me directly.",
       );
+    } finally {
+      clearTimeout(timeout);
+      sending.current = false;
     }
   }
 
@@ -173,6 +171,7 @@ export function Contact() {
               <SocialLinks mode="icons" />
               {IS_FORMSPREE_CONFIGURED && (
                 <form
+                  method="post"
                   onSubmit={handleSubmit}
                   noValidate
                   aria-describedby="contact-privacy"

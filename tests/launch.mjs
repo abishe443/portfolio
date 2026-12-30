@@ -21,8 +21,26 @@ for (const path of ["/", "/projects/developer-console"]) {
     assert.ok(robots);
     assert.equal(robots.includes("noindex"), preview);
     assert.equal((response.headers.get("x-robots-tag") || "").includes("noindex"), preview);
+    assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com|\/_vercel\/insights\/script/);
+    for (const [name, token] of [
+      ["google-site-verification", process.env.GOOGLE_SITE_VERIFICATION],
+      ["msvalidate.01", process.env.BING_SITE_VERIFICATION],
+    ]) {
+      if (preview) assert.ok(!html.includes('name="' + name + '"'));
+      else if (token) assert.ok(html.includes('name="' + name + '" content="' + token.trim() + '"'));
+    }
+    if (path === "/") {
+      assert.match(html, /<a [^>]*href="\/projects\/developer-console"/);
+      assert.match(html, /<a [^>]*href="https:\/\/mobile-app-pink-phi\.vercel\.app\//);
+      assert.match(html, /<a [^>]*href="mailto:/);
+    }
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1])["@graph"];
     assert.ok(graph.some(item => item["@type"] === (path === "/" ? "ProfilePage" : "CreativeWork")));
+    if (path === "/") {
+      const list = graph.find(item => item["@type"] === "ItemList");
+      assert.equal(list.numberOfItems, list.itemListElement.length);
+      assert.ok(list.itemListElement.some(entry => entry.item.name === "NEPAL 360"));
+    }
     const image = new URL(html.match(/<meta property="og:image" content="([^"]+)"/)[1], canonical);
     const card = await read(image.pathname + image.search);
     assert.equal(card.status, 200);

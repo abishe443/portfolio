@@ -122,10 +122,21 @@ export function Navbar() {
           ?.focus();
       }
     };
+    const desktop = matchMedia("(min-width: 64rem)");
+    const close = () => setMobileOpen(false);
+    const previous = document.body.style.overflow;
+    const header = document.getElementById("mobile-navigation-drawer")?.closest("header");
+    function onFocus(event: FocusEvent) {
+      if (event.target instanceof Node && !header?.contains(event.target)) close();
+    }
+    desktop.addEventListener("change", close);
+    document.addEventListener("focusin", onFocus);
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("focusin", onFocus);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen]);
@@ -249,6 +260,7 @@ export function Navbar() {
                 <Link
                   key={item.id}
                   href={`/${item.href}`}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => {
                     setMobileOpen(false);
                   }}

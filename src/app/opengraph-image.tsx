@@ -20,10 +20,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          backgroundColor: "#0B0F14",
+          backgroundColor: "#0C1114",
           backgroundImage:
             "radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.22), transparent 44%), radial-gradient(circle at 18% 85%, rgba(167, 139, 250, 0.18), transparent 46%)",
-          color: "#E6EDF3",
+          color: "#F3F5F1",
           fontFamily: "sans-serif",
         }}
       >
@@ -48,13 +48,13 @@ export default function OpenGraphImage() {
                 justifyContent: "center",
                 fontSize: 28,
                 fontWeight: 700,
-                color: "#22D3EE",
+                color: "#67E3D6",
                 letterSpacing: "-0.04em",
               }}
             >
               <svg width="58" height="35" viewBox="0 0 168 100">
                 {strokes.map(({ outline }, index) => (
-                  <path key={index} d={outline} fill={index ? "#22D3EE" : "#E6EDF3"} />
+                  <path key={index} d={outline} fill={index ? "#67E3D6" : "#F3F5F1"} />
                 ))}
               </svg>
             </div>
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 20,
-              color: "#22D3EE",
+              color: "#67E3D6",
               border: "1px solid rgba(34, 211, 238, 0.35)",
               backgroundColor: "rgba(34, 211, 238, 0.1)",
               padding: "8px 18px",
@@ -96,7 +96,7 @@ export default function OpenGraphImage() {
             }}
           >
             <span style={{ color: "#F1F5F9" }}>Abishek</span>
-            <span style={{ color: "#22D3EE" }}>Khanal</span>
+            <span style={{ color: "#67E3D6" }}>Khanal</span>
           </div>
           <div
             style={{
@@ -124,9 +124,9 @@ export default function OpenGraphImage() {
         >
           <div style={{ display: "flex", gap: 22, color: "#E2E8F0" }}>
             <span>Cloud Computing</span>
-            <span style={{ color: "#22D3EE" }}>·</span>
+            <span style={{ color: "#67E3D6" }}>·</span>
             <span>MERN Stack</span>
-            <span style={{ color: "#22D3EE" }}>·</span>
+            <span style={{ color: "#67E3D6" }}>·</span>
             <span>Video Editing</span>
           </div>
           <div style={{ color: "#94A3B8", fontSize: 20 }}>

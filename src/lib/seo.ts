@@ -48,7 +48,7 @@ export function buildSiteJsonLd() {
     "@type": "Person",
     "@id": personId,
     name: profile.fullName,
-    jobTitle: profile.role,
+    jobTitle: "BIT student",
     description: siteConfig.description,
     knowsAbout,
   };
@@ -135,7 +135,7 @@ export function buildSiteJsonLd() {
           "@type": "CreativeWork",
           name: project.title,
           description: project.summary,
-          author: { "@id": personId },
+          ...(project.caseStudy ? { author: { "@id": personId } } : {}),
         };
 
         if (itemUrl) {

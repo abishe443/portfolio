@@ -33,6 +33,13 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/projects/developer-console"
+              prefetch={false}
+              className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent)]"
+            >
+              How I built this site
+            </Link>
           </nav>
         </div>
 

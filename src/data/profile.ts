@@ -16,7 +16,7 @@ export const siteConfig = {
   titleTemplate: "%s | Abishek Khanal",
   defaultTitle: "Abishek Khanal — BIT Student | Aspiring Cloud & Full-Stack Developer",
   description:
-    "Personal portfolio of Abishek Khanal, a BIT student at Mahendra Morang Adarsha Multiple Campus exploring cloud computing, full-stack development with the MERN stack, and video editing.",
+    "Abishek Khanal is a BIT student in Nepal learning cloud deployment and MERN development. Explore NEPAL 360, read the portfolio case study or download his CV.",
   keywords: [
     "Abishek Khanal",
     "BIT Student",

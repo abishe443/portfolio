@@ -12,6 +12,12 @@ Edit profile, project, skill and education data in `src/data`. Keep the featured
 
 No local environment file is required. See `.env.example` for optional settings. The canonical origin defaults to the www domain. Without a valid Formspree endpoint, email and social links remain available. Configure a separate test endpoint for previews or leave it empty. Do not submit test data to a production mailbox.
 
+## Search verification without tracking
+
+If a search provider requests HTML verification, set GOOGLE_SITE_VERIFICATION or BING_SITE_VERIFICATION in the Vercel production environment. Enter only the content value from the provider's verification tag. Redeploy and verify ownership with that provider. These public tokens do not collect visitor data. No analytics script or tracking cookies are required. Preview builds omit the verification tags.
+
+Submit https://www.abishekkhanal.com.np/sitemap.xml separately to each verified property. Inspect the homepage and case study, then record processing and indexing separately. Use the provider's aggregate performance reports for clicks, impressions and CTR. The site does not record visitor activity or conversions.
+
 ## Verification
 
 Run `npm run lint`, `npm run typecheck`, `npm audit`, then `npm run build`. Stop any development server using the same .next directory first. Run `npm start -- -H 127.0.0.1 -p 3240` and in another terminal run `node --test tests/launch.mjs`. Set TEST_ORIGIN for another URL and TEST_PREVIEW=1 for Vercel Preview builds. The smoke test only reads public routes.

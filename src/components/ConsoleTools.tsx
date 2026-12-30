@@ -7,19 +7,25 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Search, X } from "lucide-react";
 import { navigationItems, profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { featuredProjects, projects } from "@/data/projects";
 
 const replies: Record<string, ReactNode> = {
   help: "Available commands: help, about, projects, contact, clear",
   about: profile.role + " · " + profile.introduction,
-  projects: projects.length
-    ? projects.map((project) => (
-        <span key={project.slug}>
-          <a href={"/projects/" + project.slug}>{project.title} ↗</a>
-          {project.summary}
-        </span>
-      ))
-    : "No published projects yet.",
+  projects: [
+    ...featuredProjects.filter(p => !p.caseStudy && p.liveUrl).map(project => (
+      <span key={project.slug}>
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.title} ↗</a>
+        {project.summary}
+      </span>
+    )),
+    ...projects.map((project) => (
+      <span key={project.slug}>
+        <a href={"/projects/" + project.slug}>{project.title} ↗</a>
+        {project.summary}
+      </span>
+    )),
+  ],
   contact: profile.contactChannels
     .filter((item) => item.value)
     .map(({ id, label, value }) => {
@@ -49,6 +55,7 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
   const [history, setHistory] = useState<string[]>([]);
   const choices = [
     ...navigationItems,
+    ...projects.map(project => ({ id: project.slug, label: project.title + " case study" })),
     { id: "theme", label: "Switch theme" },
     { id: "resume", label: hasCV ? "Download résumé" : "Résumé unavailable" },
     { id: "terminal", label: "Open terminal" },
@@ -142,6 +149,10 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
       link.click();
       return;
     }
+    if (projects.some(project => project.slug === id)) {
+      window.location.assign("/projects/" + id);
+      return;
+    }
     const section = document.getElementById(id);
     if (section) {
       window.history.pushState(null, "", "#" + id);
@@ -165,6 +176,7 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
           const reduceMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
           ).matches;
+          document.querySelector<HTMLElement>("header a[href='/#home']")?.focus({ preventScroll: true });
           window.scrollTo({
             top: 0,
             behavior: reduceMotion ? "auto" : "smooth",

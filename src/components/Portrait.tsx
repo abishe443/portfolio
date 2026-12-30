@@ -24,6 +24,7 @@ export function Portrait() {
                 alt={profile.avatar.alt}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 740px) calc(100vw - 40px), (max-width: 1000px) 32vw, 348px"
                 className="object-cover object-[75%_45%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]  dark:brightness-[0.92] dark:contrast-[1.04]"
               />

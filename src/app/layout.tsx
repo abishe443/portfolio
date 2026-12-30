@@ -25,6 +25,7 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -33,7 +34,16 @@ const validSiteUrl = isValidExternalUrl(siteConfig.url)
   ? siteConfig.url
   : undefined;
 
+// Ownership tokens are public meta values. Never expose account credentials.
+const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bing = process.env.BING_SITE_VERIFICATION?.trim();
+const preview = process.env.VERCEL_ENV === "preview";
+
 export const metadata: Metadata = {
+  verification: preview ? undefined : {
+    google: google || undefined,
+    other: bing ? { "msvalidate.01": bing } : undefined,
+  },
   title: {
     default: siteConfig.defaultTitle,
     template: siteConfig.titleTemplate,
@@ -58,7 +68,7 @@ export const metadata: Metadata = {
     title: siteConfig.defaultTitle,
     description: siteConfig.description,
   },
-  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : {
+  robots: preview ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {

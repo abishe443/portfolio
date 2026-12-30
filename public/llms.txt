@@ -20,6 +20,9 @@
 - [Developer Console Portfolio Case Study](https://www.abishekkhanal.com.np/projects/developer-console): Case study detailing keyboard navigation, terminal commands, and performance profiling.
 - [Sitemap](https://www.abishekkhanal.com.np/sitemap.xml)
 
+- [Download CV](https://www.abishekkhanal.com.np/cv/abishek-khanal-cv.pdf)
+- [Portfolio source](https://github.com/abishe443/portfolio)
+
 ## Verified Profiles
 - Email: mailto:abishekkhanal144@gmail.com
 - GitHub: https://github.com/abishe443
