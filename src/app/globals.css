@@ -164,20 +164,14 @@ h4,
   transform-origin: left;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-first,
-  .hero-signature {
-    animation: name-arrival 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  .hero-first {
-    animation-delay: 0.14s;
-  }
-  .hero-signature {
-    animation-delay: 0.2s;
+  .name-letter > span {
+    display: inline-block;
+    animation: name-arrival 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .terminal-caret {
     animation:
-      terminal-in 0.2s 0.56s ease-out backwards,
-      terminal-idle-blink 1.15s 0.9s steps(2, start) infinite;
+      terminal-in 0.2s calc(var(--handoff, 0ms) + 560ms) ease-out backwards,
+      terminal-idle-blink 1.15s calc(var(--handoff, 0ms) + 900ms) steps(2, start) infinite;
   }
   #hero-heading:hover .terminal-caret {
     animation: terminal-flash 0.44s steps(2) 2;
@@ -663,7 +657,7 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
     animation: enter-panel 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .stage .portrait-shell {
-    animation: portrait-enter 480ms 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: portrait-enter 480ms calc(var(--handoff, 0ms) + 200ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .scroll-link:hover .scroll-link-arrow {
     animation: scroll-arrow-cue 0.9s ease-in-out infinite;
@@ -1921,34 +1915,19 @@ html:has(.console-box[open]) {
   display: flex;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-reveal="group"]) > .entry-motion {
-    transition:
-      opacity 520ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-      transform 520ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  [data-scroll-state="pending"] > .entry-motion {
+    opacity: 0;
+    transform: translateY(16px) scale(var(--reveal-exit-scale, 1));
   }
   [data-scroll-state="visible"] > .entry-motion {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
     transition:
-      opacity 880ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-      transform 880ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
   }
-  [data-scroll-state="exit-below"] > .entry-motion {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(var(--reveal-exit-scale, 1));
+  [data-reveal="heading"][data-scroll-state="visible"] .entry-motion > p {
+    animation: name-arrival 520ms 100ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
-  [data-scroll-state="exit-above"] > .entry-motion {
-    opacity: 0;
-    transform: translate3d(0, -20px, 0) scale(var(--reveal-exit-scale, 1));
-  }
-  [data-reveal="heading"][data-scroll-state^="exit-"] > .entry-motion {
-    transform: translate3d(clamp(-72px, -6vw, -24px), 0, 0);
-    transition: none;
-  }
-  [data-reveal="heading"][data-scroll-state="visible"] > .entry-motion {
-    transition: transform 1150ms cubic-bezier(.2,.75,.25,1), opacity 780ms ease-out;
-  }
-  .learning-track > li[data-scroll-state^="exit-"]::before {
+  .learning-track > li[data-scroll-state="pending"]::before {
     transform: scaleY(0);
   }
   .learning-track > li[data-scroll-state="visible"]::before {
@@ -1967,8 +1946,7 @@ html:has(.console-box[open]) {
   .project-tile img {
     transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  [data-scroll-state="exit-below"] .project-tile img,
-  [data-scroll-state="exit-above"] .project-tile img {
+  [data-scroll-state="pending"] .project-tile img {
     transform: scale(0.98);
   }
   [data-scroll-state="visible"] .project-tile img {
@@ -2107,4 +2085,110 @@ html:has(.console-box[open]) {
     opacity: 0.65;
     transform: scaleX(1);
   }
+}
+
+.nav-name svg {
+  display: none;
+}
+.nav-name[data-scrolled="false"] {
+  opacity: 0;
+}
+@media (max-width: 1100px) {
+  header .group .nav-name {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    font-size: 0;
+  }
+  .nav-name svg {
+    --mark-color: var(--accent);
+    display: block;
+    width: 34px;
+    height: 26px;
+  }
+  .nav-signature[data-scrolled="true"] {
+    opacity: 0;
+  }
+}
+.opening {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .nav-name, .nav-signature {
+    transition: opacity 260ms ease-out, transform 360ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms;
+  }
+  .nav-name[data-scrolled="false"] {
+    transform: translateX(-8px);
+  }
+
+  /* Start with the server paint. The curtain clears while the hero enters. */
+  body:not(:has(:target)):not(:focus-within) .opening {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    overflow: hidden;
+    pointer-events: none;
+    text-align: center;
+    color: #e6edf3;
+    background: radial-gradient(ellipse at 50% 44%, #10232d, #0b0f14 54%);
+    animation: curtain 2800ms both;
+  }
+  body:not(:has(:target)):not(:focus-within) .opening ~ main {
+    --handoff: 1750ms;
+  }
+  .opening-copy {
+    animation: lift-title 480ms 1460ms ease-in both;
+  }
+  .opening-copy svg {
+    margin: 0 auto clamp(12px, 3vh, 28px);
+    height: min(64px, 17vh);
+    filter: drop-shadow(0 0 14px #22d3ee26);
+    animation: mark-in 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .opening-name {
+    font-size: clamp(32px, 8vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+  }
+  .opening-name span, .opening-role {
+    display: inline-block;
+    animation: name-arrival 650ms 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .opening-name span + span {
+    margin-left: 0.22em;
+    animation-delay: 360ms;
+  }
+  .opening-role {
+    margin-top: 14px;
+    color: #b5c5d4;
+    font-size: clamp(10px, 2.6vw, 13px);
+    animation-delay: 520ms;
+  }
+  .opening-role span {
+    color: #22d3ee;
+  }
+  .opening-line {
+    width: 44%;
+    height: 2px;
+    margin: clamp(16px, 4vh, 32px) auto 0;
+    background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+    animation: line-in 1150ms 360ms ease-in-out backwards;
+  }
+}
+@keyframes mark-in {
+  from { opacity: 0; transform: scale(.92); }
+}
+@keyframes line-in {
+  from { transform: scaleX(0); }
+}
+@keyframes lift-title {
+  to { opacity: 0; transform: translateY(-24px); }
+}
+@keyframes curtain {
+  0%, 56% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  82%, 100% { opacity: 0; transform: translateY(-100%); visibility: hidden; }
 }

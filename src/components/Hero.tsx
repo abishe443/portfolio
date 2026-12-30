@@ -26,7 +26,7 @@ function Typed({
           <span
             className="glyph"
             key={i}
-            style={{ animationDelay: start + i * step + "ms" }}
+            style={{ animationDelay: `calc(var(--handoff, 0ms) + ${start + i * step}ms)` }}
           >
             {char}
           </span>
@@ -46,7 +46,7 @@ function NameWave({ word, start = 0 }: { word: string; start?: number }) {
           className="name-letter"
           style={{ animationDelay: start + index * 26 + "ms" }}
         >
-          {letter}
+          <span style={{ animationDelay: `calc(var(--handoff, 0ms) + ${start + index * 26}ms)` }}>{letter}</span>
         </span>
       ))}
     </>
@@ -85,7 +85,7 @@ export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
               <>
                 {" "}
                 <span className="hero-signature" data-word="">
-                  <NameWave word={lastName} start={40} />
+                  <NameWave word={lastName} start={firstName.length * 26} />
                   <span className="terminal-caret" aria-hidden="true" />
                 </span>
               </>

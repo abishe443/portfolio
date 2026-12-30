@@ -1,67 +1,23 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 
-// Shared repeating IntersectionObserver for bi-directional scroll reveals.
-// Uses CSS transitions (via data-scroll-state) so reversals interpolate smoothly
-// without snapping or flickering. Content stays visible when JS is unavailable.
+// Observe stable wrappers once. Initially visible content stays painted.
 let observer: IntersectionObserver | undefined;
-let count = 0;
-
-function applyState(
-  el: HTMLElement,
-  isIntersecting: boolean,
-  rootTop: number,
-  top: number,
-) {
-  if (isIntersecting) {
-    if (el.dataset.scrollState !== "visible") {
-      el.dataset.scrollState = "visible";
-    }
-    return;
-  }
-  const next = top < rootTop ? "exit-above" : "exit-below";
-  if (el.dataset.scrollState !== next) {
-    el.dataset.scrollState = next;
-  }
-}
 
 function observe(node: HTMLElement) {
-  if (!observer) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const el = entry.target as HTMLElement;
-          const rootTop = entry.rootBounds?.top ?? 0;
-          applyState(
-            el,
-            entry.isIntersecting && entry.intersectionRatio > 0,
-            rootTop,
-            entry.boundingClientRect.top,
-          );
-        }
-      },
-      {
-        threshold: [0, 0.08],
-        rootMargin: "-6% 0px -6% 0px",
-      },
-    );
-  }
-
-  // Set accurate initial state immediately to avoid flash on mid-page reload.
-  const rect = node.getBoundingClientRect();
-  const vh = window.innerHeight || document.documentElement.clientHeight;
-  const inView = rect.bottom > vh * 0.06 && rect.top < vh * 0.94;
-  applyState(node, inView, vh * 0.06, rect.top);
-
-  observer.observe(node);
-  count++;
-  return () => {
-    observer?.unobserve(node);
-    if (--count === 0) {
-      observer?.disconnect();
-      observer = undefined;
+  observer ??= new IntersectionObserver((entries, io) => {
+    for (const entry of entries) {
+      const el = entry.target as HTMLElement;
+      if (entry.isIntersecting) {
+        el.dataset.scrollState = "visible";
+        io.unobserve(el);
+      } else {
+        el.dataset.scrollState = "pending";
+      }
     }
-  };
+  });
+  observer.observe(node);
+  return () => observer?.unobserve(node);
 }
 
 export function Reveal({
@@ -78,13 +34,13 @@ export function Reveal({
   const ref = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const node = ref.current;
-    if (!node || kind === "group" || !("IntersectionObserver" in window))
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches || kind === "group" || !("IntersectionObserver" in window))
       return;
     return observe(node);
   }, [kind]);
 
   const Tag = kind === "skill" || kind === "item" ? "li" : "div";
-  const delayMs = index ? Math.min(index * 70, 420) : 0;
+  const delayMs = kind === "heading" ? 0 : 100 + Math.min(index * 55, 220);
 
   return (
     <Tag
@@ -120,7 +76,7 @@ export function HeroReveal({
   return (
     <div
       className={className ? `hero-reveal ${className}` : "hero-reveal"}
-      style={delay ? { animationDelay: `${delay}s` } : undefined}
+      style={delay ? { animationDelay: `calc(var(--handoff, 0ms) + ${delay}s)` } : undefined}
     >
       {children}
     </div>
