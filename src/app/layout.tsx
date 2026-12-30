@@ -5,6 +5,7 @@ import { profile, siteConfig } from "@/data/profile";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import { buildSiteJsonLd, safeJsonLdStringify } from "@/lib/seo";
 import { isValidExternalUrl } from "@/lib/utils";
 import { themeInitScript } from "@/lib/theme";

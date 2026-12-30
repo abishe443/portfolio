@@ -1,0 +1,272 @@
+/* Portfolio styling adapted using Unslop by Damir Sokolovsky, CC BY 4.0. */
+:root {
+  --bg: #fafaf7;
+  --text: #152127;
+  --text-muted: #4f6067;
+  --accent: #006961;
+  --accent-ink: #fff;
+  --border: #d6ddda;
+}
+:root.dark {
+  --bg: #0c1114;
+  --text: #f3f5f1;
+  --text-muted: #98abae;
+  --accent: #67e3d6;
+  --accent-ink: #092422;
+  --border: #263136;
+  --surface-elevated: #131b1e;
+  --surface-solid: #12191c;
+}
+body {
+  background: var(--bg);
+}
+.wave-depth, .wave-scroll-front {
+  mask-image: linear-gradient(92deg,transparent 15%,#0001 37%,#000a 90%);
+  opacity: .72;
+}
+header>div.mx-auto {
+  max-width: 72rem;
+}
+header .nav-tools>a {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  height: 36px;
+  border-radius: 8px;
+}
+header .nav-tools>a:hover {
+  background: var(--surface-solid);
+}
+header nav a {
+  font-size: 14px!important;
+  font-weight: 500;
+}
+header .cmd-trigger, header .theme-switch {
+  border-color: var(--border);
+  background: transparent;
+  border-radius: 8px;
+}
+header .nav-tools {
+  gap: 8px;
+}
+.stage .stage-inner {
+  grid-template-columns: minmax(0,1fr) min(34%,348px);
+  justify-content: space-between;
+  gap: 50px;
+  min-height: 0;
+  padding-block: clamp(48px,7vh,78px) 94px;
+}
+.stage .stage-copy {
+  max-width: 565px;
+  position: static;
+  transform: none;
+  animation: none;
+}
+.stage .student-role {
+  font: 500 13px/1.5 var(--font-sans);
+  color: var(--text-muted);
+  margin: 0 0 20px;
+  letter-spacing: 0;
+}
+.stage .student-role .type-role:after, .stage .terminal-caret {
+  display: none;
+}
+.stage #hero-heading {
+  font-size: clamp(62px,6.5vw,94px);
+  line-height: 1;
+  margin-bottom: 22px;
+}
+.stage #hero-heading [data-word] {
+  height: 1em;
+}
+.stage-intro {
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 46ch;
+  color: var(--copy);
+}
+.stage .type-skills {
+  font: 500 13px/1.5 var(--font-sans);
+  margin-top: 14px;
+  color: var(--text-muted);
+}
+.stage .stage-actions {
+  margin-top: 26px;
+  gap: 12px;
+}
+.stage .stage-actions .water-cta {
+  border-radius: 8px;
+  min-height: 46px;
+  font-size: 14px;
+  box-shadow: none;
+  border: 1px solid var(--border);
+  padding: 0 21px;
+}
+.stage .stage-actions .water-cta--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.stage .stage-actions .water-cta--secondary {
+  background: var(--bg);
+  color: var(--text);
+}
+.stage .water-cta-wave {
+  display: none;
+}
+.stage .stage-actions .water-cta:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.stage .portrait-shell {
+  border: 0;
+  border-radius: 14px;
+  justify-self: end;
+}
+.stage .portrait-shell>div {
+  aspect-ratio: 9/10;
+}
+.stage .hero-links {
+  position: absolute;
+  left: 32px;
+  bottom: 17px;
+  margin: 0;
+}
+.stage .social-links {
+  margin: 0;
+  gap: 5px;
+}
+.stage .social-links:before {
+  display: none;
+}
+.stage .social-links a {
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  width: 34px;
+}
+.stage .social-links svg {
+  color: inherit;
+}
+.stage .scroll-link {
+  grid-column: auto;
+  left: auto;
+  right: 32px;
+  bottom: 20px;
+}
+main>section:not(.stage)>div.mx-auto {
+  padding-block: 52px;
+}
+#main-content .surface-card {
+  border-radius: 12px;
+  box-shadow: none;
+  background: color-mix(in srgb,var(--surface-solid) 90%,transparent);
+  border-color: var(--border);
+}
+#main-content h2 {
+  font: 600 clamp(28px,3vw,40px)/1.15 var(--font-display);
+  letter-spacing: -.035em;
+}
+[data-reveal=heading] .uppercase {
+  font: 500 13px var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#main-content #about .surface-card {
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  gap: 48px;
+}
+#about h3 {
+  font-size: clamp(20px,2vw,27px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+#about .focus-path li {
+  color: var(--accent)!important;
+}
+#skills .skill-chip, #skills button, #projects button {
+  border-radius: 7px;
+}
+#skills .skill-chip {
+  background: transparent;
+}
+@media(min-width:741px) {
+  .stage .stage-inner {
+    padding-right: 64px;
+  }
+}
+@media(max-width:1000px) {
+  .stage .stage-inner {
+    gap: 28px;
+    padding-right: 32px;
+  }
+  .stage #hero-heading {
+    font-size: clamp(52px,7vw,70px);
+  }
+  .stage-intro {
+    font-size: 16px;
+  }
+}
+@media(max-width:740px) {
+  .stage .stage-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 34px 20px 60px;
+    gap: 24px;
+  }
+  .stage .stage-copy {
+    max-width: 100%;
+  }
+  .stage .hero-links {
+    position: static;
+    margin: 16px 0 0;
+  }
+  .stage .portrait-shell {
+    margin: 0;
+    width: 100%;
+    border-radius: 12px;
+  }
+  .stage .portrait-shell>div {
+    aspect-ratio: 1.55;
+  }
+  .stage .portrait-shell img {
+    object-position: 75% 44%;
+  }
+  .stage .student-role {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .stage #hero-heading {
+    font-size: clamp(48px,13vw,68px);
+    margin-bottom: 16px;
+  }
+  .stage-intro {
+    font-size: 15px;
+  }
+  .stage .type-skills {
+    font-size: 12px;
+  }
+  .stage .stage-actions {
+    margin-top: 20px;
+    gap: 8px;
+  }
+  .stage .stage-actions .water-cta {
+    padding-inline: clamp(10px,4vw,18px);
+    font-size: 13px;
+  }
+  .stage .scroll-link {
+    right: auto;
+    left: 20px;
+    bottom: 12px;
+  }
+  main>section:not(.stage)>div.mx-auto {
+    padding-block: 32px;
+  }
+  #main-content #about .surface-card {
+    gap: 20px;
+  }
+}
