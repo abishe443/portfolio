@@ -27,10 +27,19 @@ export function Opening() {
       return;
     }
     const skip = () => setDone(true);
-    const events = ["keydown", "pointerdown", "wheel", "focusin", "scroll", "hashchange", "resize"];
+    const width = window.innerWidth;
+    // Browser chrome and the initial mobile viewport can fire a resize
+    // without changing the layout. Only cancel a flight on a real reflow.
+    const resize = () => {
+      if (window.innerWidth !== width) skip();
+    };
+    window.dispatchEvent(new Event("portfolio-intro-ready"));
+    const events = ["keydown", "pointerdown", "wheel", "focusin", "scroll", "hashchange"];
+    window.addEventListener("resize", resize);
     events.forEach(event => window.addEventListener(event, skip, { passive: true }));
     motion.addEventListener("change", skip);
     return () => {
+      window.removeEventListener("resize", resize);
       events.forEach(event => window.removeEventListener(event, skip));
       motion.removeEventListener("change", skip);
     };
@@ -57,6 +66,11 @@ export function Opening() {
               </div>
             </div>
           ))}
+          <svg className="ink-guide" width="168" height="100" viewBox="0 0 168 100">
+            {strokes.map(({ outline }, i) => (
+              <path key={i} d={outline} fill={i ? "var(--accent)" : "var(--text)"} />
+            ))}
+          </svg>
         </div>
       </div>
       <div className="opening-copy">

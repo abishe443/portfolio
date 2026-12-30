@@ -40,13 +40,25 @@ export function InteractiveBackground() {
             paint();
         });
     };
-    // Split the one-time canvas work across frames while the intro covers it.
+    // The first paint belongs to the signature. Rasterize the two background
+    // layers in separate idle periods before the curtain lifts.
+    let idlePaint: number | undefined;
     let rearFrame = 0;
-    if (document.querySelector(".opening") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      width = innerWidth;
-      height = innerHeight;
-      paintField(canvas, 0);
-      rearFrame = requestAnimationFrame(() => paintField(back, 1));
+    const opening = document.querySelector(".opening");
+    if (opening && !location.hash && !scrollY &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const startField = () => {
+        if (width || height) return; // A resize already painted both layers.
+        width = innerWidth;
+        height = innerHeight;
+        paintField(canvas, 0);
+        rearFrame = requestAnimationFrame(() => paintField(back, 1));
+      };
+      if (window.requestIdleCallback) {
+        idlePaint = window.requestIdleCallback(startField, { timeout: 650 });
+      } else {
+        rearFrame = requestAnimationFrame(startField);
+      }
     } else paint();
     window.addEventListener("resize", repaint);
     const enabled = matchMedia(
@@ -318,6 +330,7 @@ export function InteractiveBackground() {
     enabled.addEventListener("change", hide);
     return () => {
       hide();
+      if (idlePaint !== undefined) window.cancelIdleCallback(idlePaint);
       cancelAnimationFrame(rearFrame);
       cancelAnimationFrame(resizeFrame);
       if (idleCallback !== undefined) window.cancelIdleCallback(idleCallback);

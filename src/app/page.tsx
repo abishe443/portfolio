@@ -22,6 +22,8 @@ const positionIntro = `(() => {
   if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const targets = document.querySelectorAll("#hero-heading [data-word]");
   const words = document.querySelectorAll(".opening-name > span");
+  const intro = document.querySelector(".opening");
+  if (!intro || words.length !== 2 || targets.length !== 2) return;
   function measure() {
     const positions = Array.from(words, (word, i) => {
       if (!targets[i]) return;
@@ -38,11 +40,37 @@ const positionIntro = `(() => {
       pos.word.style.setProperty("--ratio", pos.ratio);
     }
   }
-  requestAnimationFrame(measure);
-  // Refine early fallback font metrics before the name starts moving.
+  // Keep the signature and its landing targets on the same clock. On cold
+  // loads the first few frames can be occupied by layout and hydration.
+  const root = document.documentElement;
   const start = performance.now();
+  let previous = 0;
+  let smooth = 0;
+  let frame = 0;
+  function begin() {
+    window.removeEventListener("portfolio-intro-ready", ready);
+    cancelAnimationFrame(frame);
+    clearTimeout(deadline);
+    root.removeAttribute("data-intro-pending");
+    if (intro.isConnected) measure();
+  }
+  function tick(time) {
+    smooth = previous && time - previous < 36 && performance.now() - time < 36 ? smooth + 1 : 0;
+    previous = time;
+    if (!intro.isConnected || smooth >= 2 || performance.now() - start >= 450) begin();
+    else frame = requestAnimationFrame(tick);
+  }
+  function ready() {
+    frame = requestAnimationFrame(tick);
+  }
+  // Never wait indefinitely for the client bundle on slow connections.
+  const deadline = setTimeout(begin, 450);
+  root.setAttribute("data-intro-pending", "");
+  window.addEventListener("portfolio-intro-ready", ready, { once: true });
+  // Refine fallback font metrics only before the name starts moving.
   document.fonts.ready.then(() => {
-    if (performance.now() - start < 1300 && words[0]?.isConnected) measure();
+    if (!root.hasAttribute("data-intro-pending") &&
+        performance.now() - start < 1250 && intro.isConnected) measure();
   });
 })();`;
 

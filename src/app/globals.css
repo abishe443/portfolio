@@ -2157,18 +2157,28 @@ html:has(.console-box[open]) {
     will-change: transform;
     animation: dock-signature 1020ms 1377ms cubic-bezier(.45, 0, .22, 1) both;
   }
-  /* Leave the first paint free for page setup. The last stroke still
-     finishes before the signature and name move together. */
-  .opening-signature { --ink-lead: 200ms; }
+  /* A faint first frame is visible even while the browser is warming up. */
+  .ink-guide {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+  }
+  html[data-intro-pending] .opening,
+  html[data-intro-pending] .opening::before,
+  html[data-intro-pending] .opening *,
+  html[data-intro-pending] .opening ~ header .nav-signature,
+  html[data-intro-pending] .opening ~ main :is(#hero-heading, .hero-reveal, .typed-word) {
+    animation-play-state: paused !important;
+  }
   /* Opposite translations keep each stroke fixed as the boundary moves. */
   .ink-window {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    animation: uncover-ink var(--duration) calc(var(--ink-lead) + var(--delay)) ease-in-out both;
+    animation: uncover-ink var(--duration) var(--delay) ease-in-out both;
   }
   .ink-stroke {
-    animation: hold-ink var(--duration) calc(var(--ink-lead) + var(--delay)) ease-in-out both;
+    animation: hold-ink var(--duration) var(--delay) ease-in-out both;
   }
   .ink-window:nth-child(1) {
     --start-x: -161px; --end-x: -80px;
