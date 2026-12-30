@@ -9,7 +9,6 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { navigationItems, profile } from "@/data/profile";
 import { BrandMark } from "./BrandMark";
-import { Monogram } from "./Opening";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
@@ -155,11 +154,10 @@ export function Navbar() {
         <Link
           href="/#home"
           aria-label="Abishek Khanal Home"
-          className="group relative flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--text)]"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--text)]"
         >
-          <span className="nav-signature" data-scrolled={scrolled}><BrandMark size={44} /></span>
-          <span data-scrolled={scrolled} className="nav-name font-display text-[14px] font-bold tracking-[-0.035em] group-hover:text-[var(--accent)] sm:text-[16px]">
-            <Monogram />
+          <BrandMark size={44} />
+          <span className="font-display text-[14px] font-bold tracking-[-0.035em] transition-colors duration-150 group-hover:text-[var(--accent)] sm:text-[16px]">
             {profile.displayName}
           </span>
           <span className="sr-only">Home</span>
