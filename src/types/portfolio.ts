@@ -11,8 +11,7 @@ export type SkillCategoryId =
   | "programming"
   | "cloud"
   | "video"
-  | "tools"
-  | "interpersonal";
+  | "tools";
 
 export interface SkillItem {
   id: string;
@@ -35,7 +34,6 @@ export interface SkillCategory {
   label: string;
   shortLabel: string;
   description: string;
-  isCoreStrength?: boolean;
 }
 
 export interface ProjectLink {

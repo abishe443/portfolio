@@ -43,13 +43,6 @@ export const skillCategories: SkillCategory[] = [
     shortLabel: "Video",
     description: "Editing, pacing and visual storytelling.",
   },
-  {
-    id: "interpersonal",
-    label: "Professional & Interpersonal",
-    shortLabel: "Soft Skills",
-    description: "Core strengths supporting study, collaboration, and problem solving.",
-    isCoreStrength: true,
-  },
 ];
 
 /**
@@ -91,13 +84,6 @@ export const skills: SkillItem[] = [
   { id: "editing", name: "Video Editing", category: "video", level: "Familiar" },
   { id: "storytelling", name: "Visual Storytelling", category: "video", level: "Familiar" },
   { id: "pacing", name: "Cuts & Pacing", category: "video", level: "Familiar" },
-
-  // Professional & Interpersonal (Top 5 confirmed core strengths)
-  { id: "problem-solving", name: "Problem Solving", category: "interpersonal" },
-  { id: "communication", name: "Communication", category: "interpersonal" },
-  { id: "teamwork", name: "Teamwork & Collaboration", category: "interpersonal" },
-  { id: "critical-thinking", name: "Critical Thinking", category: "interpersonal" },
-  { id: "adaptability", name: "Adaptability", category: "interpersonal" },
 ];
 
 export const featuredSkillNames = skills

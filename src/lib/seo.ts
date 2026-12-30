@@ -36,9 +36,7 @@ export function buildSiteJsonLd() {
       "Cloud Computing",
       "Full-Stack Web Development",
       "MERN Stack",
-      ...skills
-        .filter((skill) => skill.category !== "interpersonal")
-        .map((skill) => skill.name),
+      ...skills.map((skill) => skill.name),
     ]),
   );
 
