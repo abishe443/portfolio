@@ -14,6 +14,7 @@ for (const path of ["/", "/projects/developer-console"]) {
     assert.equal(response.headers.get("x-frame-options"), "DENY");
     assert.match(response.headers.get("content-security-policy") || "", /frame-ancestors 'none'/);
     const html = await response.text();
+    assert.doesNotMatch(html, /\.vercel\.app\b/i);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     const canonicalHref = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert.equal(new URL(canonicalHref).href, new URL(path, canonical).href);
@@ -31,7 +32,7 @@ for (const path of ["/", "/projects/developer-console"]) {
     }
     if (path === "/") {
       assert.match(html, /<a [^>]*href="\/projects\/developer-console"/);
-      assert.match(html, /<a [^>]*href="https:\/\/mobile-app-pink-phi\.vercel\.app\//);
+      assert.match(html, /<a [^>]*href="https:\/\/nepal360\.abishekkhanal\.com\.np\//);
       assert.match(html, /<a [^>]*href="mailto:/);
     }
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1])["@graph"];
@@ -62,11 +63,16 @@ test("discovery files, CV, redirects and missing pages", async () => {
   const sitemap = await (await read("/sitemap.xml")).text();
   assert.ok(sitemap.includes(new URL("/projects/developer-console", canonical).href));
   assert.ok((await (await read("/robots.txt")).text()).includes(canonical.origin + "/sitemap.xml"));
-  assert.match(await (await read("/llms.txt")).text(), /NEPAL 360/);
+  const links = await (await read("/llms.txt")).text();
+  assert.ok(links.includes("[NEPAL 360](https://nepal360.abishekkhanal.com.np/)"));
   assert.equal((await (await read("/manifest.webmanifest")).json()).start_url, "/");
   const pdf = await read("/cv/abishek-khanal-cv.pdf");
   assert.equal(pdf.headers.get("content-type"), "application/pdf");
-  assert.equal(new TextDecoder().decode((await pdf.arrayBuffer()).slice(0, 5)), "%PDF-");
+  const cv = Buffer.from(await pdf.arrayBuffer());
+  assert.equal(cv.subarray(0, 5).toString(), "%PDF-");
+  for (const url of ["https://www.abishekkhanal.com.np/", "https://nepal360.abishekkhanal.com.np/"]) {
+    assert.ok(cv.includes(url), "Missing CV link: " + url);
+  }
   assert.equal((await read("/projects/developer-console/")).status, 308);
   assert.equal((await read("/missing-launch-check")).status, 404);
 });

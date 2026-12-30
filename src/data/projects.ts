@@ -48,7 +48,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Explore Nepal from the lakes of Pokhara to the peaks of the Himalayas. Browse destination guides or use the interactive map to find places to visit.",
     image: "/images/projects/nepal-360.png",
     imageAlt: "NEPAL 360 homepage featuring Manaslu and a selection of destinations",
-    liveUrl: "https://mobile-app-pink-phi.vercel.app/",
+    liveUrl: "https://nepal360.abishekkhanal.com.np/",
     technologies: [],
     highlights: [
       ["Explore", "Browse nature, adventure and culture guides."],

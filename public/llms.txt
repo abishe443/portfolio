@@ -16,7 +16,7 @@
 
 ## Featured Projects & Pages
 - [Portfolio Home](https://www.abishekkhanal.com.np/): Overview, skills, education, learning timeline, résumé, and contact details.
-- [NEPAL 360](https://mobile-app-pink-phi.vercel.app/): Travel & culture guide exploring Nepal from Pokhara to the Himalayas with an interactive map.
+- [NEPAL 360](https://nepal360.abishekkhanal.com.np/): Travel & culture guide exploring Nepal from Pokhara to the Himalayas with an interactive map.
 - [Developer Console Portfolio Case Study](https://www.abishekkhanal.com.np/projects/developer-console): Case study detailing keyboard navigation, terminal commands, and performance profiling.
 - [Sitemap](https://www.abishekkhanal.com.np/sitemap.xml)
 
