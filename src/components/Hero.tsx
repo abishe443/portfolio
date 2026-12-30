@@ -1,4 +1,5 @@
 "use client";
+import { NameMark } from "./NameMark";
 import { Words } from "@/components/Words";
 
 import { ArrowDownRight, ArrowDown, Mail } from "lucide-react";
@@ -20,44 +21,28 @@ function Typed({
 }) {
   return (
     <>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {Array.from(text, (char, i) => (
+      {Array.from(text.matchAll(/\S+|\s+/g), ({ 0: word, index: offset }) => {
+        if (!word.trim()) return word;
+        return (
           <span
-            className="glyph"
-            key={i}
-            style={{ animationDelay: `calc(var(--handoff, 0ms) + ${start + i * step}ms)` }}
+            className="typed-word"
+            key={offset}
+            style={{
+              animationDelay: `calc(var(--handoff, 0ms) + ${start + offset * step}ms)`,
+              animationDuration: word.length * step + "ms",
+              animationTimingFunction: `steps(${word.length})`,
+            }}
           >
-            {char}
+            {word}
           </span>
-        ))}
-      </span>
-    </>
-  );
-}
-
-function NameWave({ word, start = 0 }: { word: string; start?: number }) {
-  return (
-    <>
-      {Array.from(word, (letter, index) => (
-        <span
-          aria-hidden="true"
-          key={index}
-          className="name-letter"
-          style={{ animationDelay: start + index * 26 + "ms" }}
-        >
-          <span style={{ animationDelay: `calc(var(--handoff, 0ms) + ${start + index * 26}ms)` }}>{letter}</span>
-        </span>
-      ))}
+        );
+      })}
     </>
   );
 }
 
 export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
   void _hasCV;
-  const nameParts = profile.displayName.split(" ");
-  const firstName = nameParts[0] ?? profile.displayName;
-  const lastName = nameParts.slice(1).join(" ");
   return (
     <section id="home" aria-labelledby="hero-heading" className="stage">
       <div className="stage-inner">
@@ -78,18 +63,14 @@ export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
             aria-label={profile.displayName}
             className="text-[var(--text)]"
           >
+            <span className="sr-only">{profile.displayName}</span>
             <span className="hero-first" data-word="">
-              <NameWave word={firstName} start={0} />
+              <NameMark part={0} />
             </span>
-            {lastName ? (
-              <>
-                {" "}
-                <span className="hero-signature" data-word="">
-                  <NameWave word={lastName} start={firstName.length * 26} />
-                  <span className="terminal-caret" aria-hidden="true" />
-                </span>
-              </>
-            ) : null}
+            <span className="hero-signature" data-word="">
+              <NameMark part={1} />
+              <span className="terminal-caret" aria-hidden="true" />
+            </span>
           </h1>
 
           {/* Step 4: Subtitle & stack line */}
@@ -106,12 +87,12 @@ export function Hero({ hasCV: _hasCV }: { hasCV?: boolean } = {}) {
           <div className="stage-actions mt-5 flex flex-wrap items-center gap-3">
             <HeroReveal delay={0.38} className="inline-flex">
               <AnimatedButton
-                href="#skills"
+                href="#projects"
                 variant="primary"
                 magnetic
                 waterWave
               >
-                <span>Explore Skills</span>
+                <span>View My Work</span>
                 <ArrowDownRight
                   className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                   aria-hidden="true"

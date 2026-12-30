@@ -65,7 +65,7 @@ export function InteractiveBackground() {
       uPos = 0.5,
       vPos = 0.5;
     function prepare() {
-      if (document.querySelector("[data-theme-toggle][aria-busy]")) {
+      if (document.querySelector(".opening, [data-theme-toggle][aria-busy]")) {
         clearTimeout(idle);
         idle = window.setTimeout(prepare, 260);
         return;
@@ -81,7 +81,8 @@ export function InteractiveBackground() {
       );
       wave = portraitWave(surface, photo);
     }
-    let idle = window.setTimeout(prepare, 1100);
+    // Shader compilation can stall the final frames of the opening.
+    let idle = window.setTimeout(prepare, document.querySelector(".opening") ? 3200 : 1100);
     let previous = 0,
       slowFrames = 0;
 
@@ -125,7 +126,7 @@ export function InteractiveBackground() {
         if (under) feedback.point(under, x, y);
         return;
       }
-      const link = scrolling ? null : (target?.closest("a,button") ?? null);
+      const link = scrolling ? null : (target?.closest(".brand-mark, .nav-name, a, button") ?? null);
       if (
         pointerChanged &&
         (link !== locked || link?.closest("[data-project],[data-magnetic]"))

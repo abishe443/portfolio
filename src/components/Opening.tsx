@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/profile";
+import { strokes } from "@/lib/monogram";
+import { NameMark } from "./NameMark";
 
-export function Monogram() {
-  return (
-    <svg viewBox="0 0 100 72" width="88" height="64" fill="none" aria-hidden="true">
-      <path d="M5 63 27 9h3l22 54M13 45h30" stroke="currentColor" strokeWidth="6" />
-      <path d="M54 8v55M55 40 91 9M68 29l26 33" stroke="var(--mark-color, #22d3ee)" strokeWidth="6" />
-    </svg>
-  );
-}
+// Split the A at its turn. Each moving window exposes a stationary piece
+// of the original artwork without repainting an SVG mask on every frame.
+const signature = [
+  "M8 79C34 85 57 30 87 13L83 21C59 41 33 100 8 79Z",
+  "M87 13C97 8 95 18 91 28L76 75L64 85L83 21L82 21Z",
+  strokes[1].outline,
+  strokes[2].outline,
+];
 
 export function Opening() {
   const curtain = useRef<HTMLDivElement>(null);
@@ -26,7 +27,7 @@ export function Opening() {
       return;
     }
     const skip = () => setDone(true);
-    const events = ["keydown", "pointerdown", "wheel", "focusin", "scroll", "hashchange"];
+    const events = ["keydown", "pointerdown", "wheel", "focusin", "scroll", "hashchange", "resize"];
     events.forEach(event => window.addEventListener(event, skip, { passive: true }));
     motion.addEventListener("change", skip);
     return () => {
@@ -45,13 +46,31 @@ export function Opening() {
         if (event.target === event.currentTarget) setDone(true);
       }}
     >
-      <div className="opening-copy">
-        <Monogram />
-        <div className="opening-name font-display">
-          {profile.displayName.split(" ").map(word => <span key={word}>{word}</span>)}
+      <div className="opening-dock">
+        <div className="opening-signature">
+          {signature.map((outline, index) => (
+            <div className="ink-window" key={index}>
+              <div className="ink-stroke">
+                <svg width="168" height="100" viewBox="0 0 168 100">
+                  <path d={outline} fill={index < 2 ? "var(--text)" : "var(--accent)"} />
+                </svg>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="opening-role font-mono">Cloud Computing <span>|</span> Full-Stack Development</div>
-        <div className="opening-line" />
+      </div>
+      <div className="opening-copy">
+        <div className="opening-name">
+          {([0, 1] as const).map(part => (
+            <span key={part} suppressHydrationWarning>
+              <span className="flying-word"><NameMark part={part} /></span>
+            </span>
+          ))}
+        </div>
+        <div className="opening-caption">
+          <div className="opening-role font-mono">Cloud Computing <span>|</span> Full-Stack Development</div>
+          <div className="opening-line" />
+        </div>
       </div>
     </div>
   );

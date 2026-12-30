@@ -14,7 +14,7 @@ export function Footer() {
             href="/#home"
             className="group flex items-center gap-2.5 text-sm font-semibold text-[var(--text)]"
           >
-            <BrandMark size={32} />
+            <BrandMark size={44} />
             <span className="font-display tracking-[-0.02em] transition-colors duration-150 group-hover:text-[var(--accent)]">
               {profile.displayName}
             </span>

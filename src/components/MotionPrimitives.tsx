@@ -1,21 +1,21 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 
-// Observe stable wrappers once. Initially visible content stays painted.
+// Keep observing each stable wrapper so re-entry works in both directions.
 let observer: IntersectionObserver | undefined;
 
 function observe(node: HTMLElement) {
-  observer ??= new IntersectionObserver((entries, io) => {
+  observer ??= new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const el = entry.target as HTMLElement;
-      if (entry.isIntersecting) {
-        el.dataset.scrollState = "visible";
-        io.unobserve(el);
-      } else {
-        el.dataset.scrollState = "pending";
-      }
+      const above = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
+      // Do not animate dozens of offscreen exits during initial setup.
+      if (entry.isIntersecting) el.dataset.seen = "";
+      el.dataset.scrollState = entry.isIntersecting
+        ? "visible"
+        : above ? "exit-above" : "exit-below";
     }
-  });
+  }, { rootMargin: "-6% 0px" });
   observer.observe(node);
   return () => observer?.unobserve(node);
 }

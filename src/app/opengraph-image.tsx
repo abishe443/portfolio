@@ -1,3 +1,4 @@
+import { strokes } from "@/lib/monogram";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -51,7 +52,11 @@ export default function OpenGraphImage() {
                 letterSpacing: "-0.04em",
               }}
             >
-              AK
+              <svg width="58" height="35" viewBox="0 0 168 100">
+                {strokes.map(({ outline }, index) => (
+                  <path key={index} d={outline} fill={index ? "#22D3EE" : "#E6EDF3"} />
+                ))}
+              </svg>
             </div>
             <div
               style={{
