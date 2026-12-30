@@ -122,7 +122,7 @@ export const profile = {
       value: "https://www.linkedin.com/in/abishek-khanal-642293368",
     },
     { id: "facebook", label: "Facebook", value: "https://www.facebook.com/abishek.khanal.908" },
-    { id: "instagram", label: "Instagram", value: "https://www.instagram.com/a.bishk/" },
+    { id: "instagram", label: "Instagram", value: "" },
     { id: "youtube", label: "YouTube", value: "" },
     { id: "tiktok", label: "TikTok", value: "https://www.tiktok.com/@zoro_.444" },
   ] satisfies ContactChannel[],

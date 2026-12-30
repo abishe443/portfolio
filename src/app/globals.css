@@ -283,7 +283,7 @@ main section h2 {
   margin-top: 1rem;
   gap: clamp(6px, 1.5vw, 12px);
 }
-#contact .social-links a {
+#contact .social-links :is(a, span[data-brand]) {
   width: 44px;
   min-height: 44px;
   border-radius: 50%;
@@ -293,7 +293,7 @@ main section h2 {
   height: 18px;
 }
 
-.social-links a {
+.social-links :is(a, span[data-brand]) {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -311,7 +311,7 @@ main section h2 {
   transition: transform 200ms ease;
 }
 
-.social-links.icons a {
+.social-links.icons :is(a, span[data-brand]) {
   padding: 0;
   width: 38px;
   min-height: 38px;
@@ -370,23 +370,6 @@ main section h2 {
   color: #1877f2;
 }
 
-.social-links a[data-brand="instagram"]:hover {
-  border-color: rgba(225, 48, 108, 0.45);
-  background: linear-gradient(
-    135deg,
-    rgba(249, 115, 22, 0.11) 0%,
-    rgba(225, 48, 108, 0.12) 52%,
-    rgba(131, 58, 180, 0.12) 100%
-  );
-  color: #be185d;
-}
-.dark .social-links a[data-brand="instagram"]:hover {
-  color: #f472b6;
-}
-.social-links a[data-brand="instagram"]:hover svg {
-  color: #e1306c;
-}
-
 .social-links a[data-brand="tiktok"]:hover {
   border-color: rgba(6, 182, 212, 0.48);
   background: linear-gradient(
@@ -423,7 +406,7 @@ main section h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-links a,
+  .social-links :is(a, span[data-brand]),
   .surface-card,
   .portrait-shell {
     transition: none !important;
@@ -982,7 +965,7 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
   margin-right: 6px;
   background: var(--border-strong);
 }
-.stage .social-links a {
+.stage .social-links :is(a, span[data-brand]) {
   width: 40px;
   min-height: 40px;
   border-radius: 50%;
@@ -1324,7 +1307,7 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
   }
 }
 @media (max-width: 420px) {
-  .stage .social-links.icons a {
+  .stage .social-links.icons :is(a, span[data-brand]) {
     width: 40px;
     height: 40px;
     min-height: 40px;

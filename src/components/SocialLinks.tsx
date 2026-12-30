@@ -52,6 +52,15 @@ export function SocialLinks({ mode = "labels" }: { mode?: "labels" | "icons" | "
       {profile.contactChannels.map(({ id, label, value }) => {
         const isEmail = id === "email";
         if (mode === "icons" && isEmail) return null;
+        if (id === "instagram") {
+          return (
+            <li key={id} className="inline-flex">
+              <span data-brand={id} role="img" aria-label={label}>
+                <BrandIcon id={id} />
+              </span>
+            </li>
+          );
+        }
         if (!(isEmail ? isValidEmail(value) : isValidExternalUrl(value))) return null;
 
         return (
