@@ -20,10 +20,6 @@
 body {
   background: var(--bg);
 }
-.wave-depth, .wave-scroll-front {
-  mask-image: linear-gradient(92deg,transparent 15%,#0001 37%,#000a 90%);
-  opacity: .72;
-}
 header>div.mx-auto {
   max-width: 72rem;
 }

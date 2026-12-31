@@ -73,4 +73,20 @@ export function paintField(canvas: HTMLCanvasElement, layer: 0 | 1) {
     ctx.lineWidth = i % 8 === 0 ? 1.65 : 1.0;
     ctx.stroke();
   }
+  // Bake the two full-screen CSS fades into the cached bitmaps. The GPU
+  // can now move each wave directly without a mask pass on every frame.
+  const slope = Math.tan(Math.PI / 90);
+  const dx = (width + height * slope) / (1 + slope * slope);
+  const dy = dx * slope;
+  const mask = ctx.createLinearGradient(
+    (width - dx) / 2, (height - dy) / 2,
+    (width + dx) / 2, (height + dy) / 2,
+  );
+  mask.addColorStop(0.15, "transparent");
+  mask.addColorStop(0.37, "#0001");
+  mask.addColorStop(0.9, "#000a");
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.globalAlpha = 0.72;
+  ctx.fillStyle = mask;
+  ctx.fillRect(0, 0, width, height);
 }

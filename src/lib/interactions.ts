@@ -1,6 +1,7 @@
 // Called from the shared pointer frame. Keep all geometry reads out of raw pointermove.
 export function interactions() {
   let word: HTMLElement | null = null,
+    spotlight: HTMLElement | null = null,
     card: HTMLElement | null = null,
     box: DOMRect | undefined;
   let release = 0;
@@ -13,37 +14,38 @@ export function interactions() {
       card.removeAttribute("data-tilt");
     }
     card = null;
+    spotlight = null;
     box = undefined;
   }
   function point(target: Element, x: number, y: number) {
     clearTimeout(release);
+    const tile = target.closest<HTMLElement>("[data-project]");
+    if (tile !== card) box = tile?.parentElement?.getBoundingClientRect();
     const next = target.closest<HTMLElement>("[data-word]");
     if (next !== word) {
       word?.removeAttribute("data-lift");
       word = next;
       word?.setAttribute("data-lift", "");
     }
-    const tile = target.closest<HTMLElement>("[data-project]");
     if (tile !== card) {
       if (card) {
         card.style.transform = "";
         card.removeAttribute("data-tilt");
       }
       card = tile;
-      box = tile?.parentElement?.getBoundingClientRect();
+      spotlight = tile?.querySelector<HTMLElement>(".card-spotlight") ?? null;
+      card?.setAttribute("data-tilt", "");
     }
     if (!card || !box) return;
     const u = Math.min(1, Math.max(0, (x - box.left) / box.width));
     const v = Math.min(1, Math.max(0, (y - box.top) / box.height));
-    card.setAttribute("data-tilt", "");
     card.style.transform =
       "perspective(1200px) rotateX(" +
       (0.5 - v) * 6 +
       "deg) rotateY(" +
       (u - 0.5) * 7 +
       "deg)";
-    card.style.setProperty("--spot-x", u * box.width + "px");
-    card.style.setProperty("--spot-y", v * box.height + "px");
+    if (spotlight) spotlight.style.transform = `translate3d(${u * box.width}px,${v * box.height}px,0)`;
   }
   function end() {
     clearTimeout(release);

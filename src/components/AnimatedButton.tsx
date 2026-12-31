@@ -26,7 +26,7 @@ interface AnimatedButtonProps {
 
 /**
  * Interactive button / anchor with:
- * - Optional smooth water-wave hover effect (direct CSS custom props, zero re-renders)
+ * - Optional smooth water-wave hover effect (composited glow, zero re-renders)
  * - Optional restrained magnetic pull (max ±3px, fine-pointer desktop only)
  * - Accessible focus states and full prefers-reduced-motion compliance
  */
@@ -46,25 +46,9 @@ export function AnimatedButton({
   ariaLabel,
 }: AnimatedButtonProps) {
   const elRef = useRef<HTMLElement | null>(null);
-  const updatePointerCoords = (event: PointerEvent<HTMLElement>) => {
-    const node = elRef.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-    const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
-    node.style.setProperty("--wx", `${x.toFixed(1)}px`);
-    node.style.setProperty("--wy", `${y.toFixed(1)}px`);
-  };
-
   const handlePointerEnter = (event: PointerEvent<HTMLElement>) => {
     if (!waterWave || disabled || event.pointerType === "touch") return;
-    updatePointerCoords(event);
     elRef.current?.setAttribute("data-wave", "active");
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (!waterWave || disabled || event.pointerType === "touch") return;
-    updatePointerCoords(event);
   };
 
   const handlePointerLeave = () => {
@@ -114,7 +98,6 @@ export function AnimatedButton({
         rel={rel}
         aria-label={ariaLabel}
         onPointerEnter={handlePointerEnter}
-        onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         onPointerCancel={handlePointerLeave}
         onClick={onClick}
@@ -138,7 +121,6 @@ export function AnimatedButton({
       disabled={disabled}
       aria-label={ariaLabel}
       onPointerEnter={handlePointerEnter}
-      onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
       onClick={onClick}

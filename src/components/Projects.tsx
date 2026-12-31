@@ -224,12 +224,13 @@ export function Projects() {
                                     GitHub <ArrowUpRight size={15} aria-hidden="true" />
                                   </a>
                                 )}
-                                {project.caseStudy && <Link href={`/projects/${project.slug}`}
+                                {project.caseStudy && <Link prefetch={false} href={`/projects/${project.slug}`}
                                   className="inline-flex min-h-11 items-center gap-1 hover:text-[var(--accent)]">
                                   Case study <ArrowRight size={15} aria-hidden="true" />
                                 </Link>}
                               </div>
                             </div>
+                            <span aria-hidden="true" className="card-spotlight" />
                           </article>
                         </Reveal>
                       ))}

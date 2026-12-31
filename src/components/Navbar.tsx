@@ -20,27 +20,31 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const threshold = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const sections = navigationItems
       .map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => !!el);
     if (!sections.length) return;
+    // A closed mobile drawer has no visible active link. Observe the
+    // header threshold instead of re-rendering the menu at each section.
+    const desktop = matchMedia("(min-width: 64rem)");
+    const marker = threshold.current;
+    const edge = marker && "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => setScrolled(entry.boundingClientRect.bottom < 0))
+      : null;
+    if (edge && marker) edge.observe(marker);
     let offsets: number[] = [];
-    let limit = 0;
+    let height = 0;
     let previous = "";
-    let prevScrolled = false;
     function sync() {
       const y = window.scrollY;
-      const isScrolled = y > 12;
-      if (isScrolled !== prevScrolled) {
-        prevScrolled = isScrolled;
-        setScrolled(isScrolled);
-      }
+      if (!edge) setScrolled(y > 12);
       let current = sections[0].id;
       for (let i = 0; i < offsets.length && offsets[i] <= y + 110; i++)
         current = sections[i].id;
-      if (y >= limit - 2) {
+      if (y >= height - innerHeight - 2) {
         const target = sections.findIndex(
           (section) => "#" + section.id === location.hash,
         );
@@ -57,26 +61,38 @@ export function Navbar() {
 
     // Recalculate on layout changes, never on every scroll tick.
     function measure() {
+      if (!desktop.matches && !mobileOpen && edge) return;
       offsets = sections.map(
         (section) => section.getBoundingClientRect().top + scrollY,
       );
-      limit = document.documentElement.scrollHeight - innerHeight;
+      height = document.documentElement.scrollHeight;
       scheduleScroll();
     }
     const observer = new ResizeObserver(measure);
     sections.forEach((section) => observer.observe(section));
     observer.observe(document.body);
-    measure();
-    const stopScroll = onScrollFrame(sync);
+    let stopScroll: (() => void) | undefined;
+    function subscribe() {
+      stopScroll?.();
+      stopScroll = undefined;
+      if (!desktop.matches && !mobileOpen && edge) return;
+      previous = "";
+      stopScroll = onScrollFrame(sync);
+      measure();
+    }
+    subscribe();
+    desktop.addEventListener("change", subscribe);
+    window.addEventListener("resize", scheduleScroll);
     window.addEventListener("hashchange", scheduleScroll);
-    window.addEventListener("resize", measure);
     return () => {
+      desktop.removeEventListener("change", subscribe);
+      window.removeEventListener("resize", scheduleScroll);
+      edge?.disconnect();
       observer.disconnect();
-      stopScroll();
+      stopScroll?.();
       window.removeEventListener("hashchange", scheduleScroll);
-      window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [mobileOpen]);
 
   // Glide the active-section underline cleanly via GPU transform only.
   useEffect(() => {
@@ -85,6 +101,7 @@ export function Navbar() {
     if (!nav || !indicator) return;
 
     const updateIndicator = () => {
+      if (!matchMedia("(min-width: 64rem)").matches) return;
       const activeLink = nav.querySelector<HTMLAnchorElement>(
         `a[data-nav-id="${activeId}"]`,
       );
@@ -142,6 +159,8 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
+    <>
+    <span aria-hidden="true" ref={threshold} className="pointer-events-none absolute top-0 h-[12px] w-px" />
     <header
       className={cn(
         "sticky top-0 z-50 border-b bg-[var(--bg)] transition-colors duration-200",
@@ -282,5 +301,6 @@ export function Navbar() {
         </nav>
       ) : null}
     </header>
+    </>
   );
 }

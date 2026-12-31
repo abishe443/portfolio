@@ -57,6 +57,7 @@ export function About() {
               </p>
             </div>
             <LearningPath />
+            <span aria-hidden="true" className="card-spotlight" />
           </div>
         </Reveal>
       </div>

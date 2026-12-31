@@ -48,6 +48,7 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const top = useRef<HTMLAnchorElement>(null);
+  const threshold = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   const [terminal, setTerminal] = useState(false);
   const [query, setQuery] = useState("");
@@ -83,12 +84,18 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
     }
     const nativeTimeline = CSS.supports("animation-timeline:scroll()");
     const reduced = matchMedia("(prefers-reduced-motion:reduce)");
-    let distance = 0;
+    const marker = threshold.current;
+    const edge = marker && "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => setVisible(entry.boundingClientRect.bottom < 0))
+      : null;
+    if (edge && marker) edge.observe(marker);
+    let height = 0;
     function update() {
       const button = top.current;
       if (!button) return;
       const shouldShow = scrollY > 340;
-      setVisible((prev) => (prev === shouldShow ? prev : shouldShow));
+      if (!edge) setVisible(shouldShow);
+      const distance = height - innerHeight;
       if ((!nativeTimeline || reduced.matches) && shouldShow)
         button.style.setProperty(
           "--progress",
@@ -97,27 +104,39 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
     }
 
     function measure() {
-      distance = document.documentElement.scrollHeight - innerHeight;
+      height = document.documentElement.scrollHeight;
       scheduleScroll();
     }
     const observer = new ResizeObserver(measure);
-    observer.observe(document.body);
-    reduced.addEventListener("change", scheduleScroll);
-    measure();
+    let stopScroll: (() => void) | undefined;
+    function subscribe() {
+      stopScroll?.();
+      observer.disconnect();
+      window.removeEventListener("resize", scheduleScroll);
+      if (edge && nativeTimeline && !reduced.matches) {
+        top.current?.style.removeProperty("--progress");
+        return;
+      }
+      stopScroll = onScrollFrame(update);
+      observer.observe(document.body);
+      window.addEventListener("resize", scheduleScroll);
+      measure();
+    }
+    reduced.addEventListener("change", subscribe);
+    subscribe();
     window.addEventListener("open-commands", commands);
     window.addEventListener("open-terminal", shell);
     window.addEventListener("keydown", shortcut);
-    const stopScroll = onScrollFrame(update);
-    window.addEventListener("resize", measure);
     return () => {
+      edge?.disconnect();
       observer.disconnect();
-      reduced.removeEventListener("change", scheduleScroll);
+      reduced.removeEventListener("change", subscribe);
 
       window.removeEventListener("open-commands", commands);
       window.removeEventListener("open-terminal", shell);
       window.removeEventListener("keydown", shortcut);
-      stopScroll();
-      window.removeEventListener("resize", measure);
+      stopScroll?.();
+      window.removeEventListener("resize", scheduleScroll);
     };
   }, []);
   useEffect(() => {
@@ -163,6 +182,7 @@ export function ConsoleTools({ hasCV }: { hasCV: boolean }) {
   }
   return (
     <>
+      <span ref={threshold} aria-hidden="true" className="pointer-events-none absolute top-0 h-[340px] w-px" />
       <a
         href="#page-start"
         ref={top}

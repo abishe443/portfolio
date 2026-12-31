@@ -31,13 +31,14 @@ export function InteractiveBackground() {
       if (!resizeFrame)
         resizeFrame = requestAnimationFrame(() => {
           resizeFrame = 0;
-          hide();
           if (
             width !== innerWidth ||
             Math.abs(height - innerHeight) > 160 ||
             enabled.matches
-          )
+          ) {
+            hide();
             paint();
+          }
         });
     };
     // The first paint belongs to the signature. Rasterize the two background
@@ -86,7 +87,7 @@ export function InteractiveBackground() {
     let attempted = false;
     function prepare() {
       if (attempted || !surface || !photo || !enabled.matches) return;
-      if (document.querySelector(".opening, [data-theme-toggle][aria-busy]")) {
+      if (scrolling || document.querySelector(".opening, [data-theme-toggle][aria-busy]")) {
         clearTimeout(idle);
         idle = window.setTimeout(prepare, 260);
         return;
@@ -126,6 +127,7 @@ export function InteractiveBackground() {
       reset();
       if (back?.parentElement) back.parentElement.style.transform = "";
       locked = null;
+      box = undefined;
       target = null;
       cursor?.removeAttribute("data-tracking");
       cursor?.removeAttribute("data-direction");
@@ -162,7 +164,14 @@ export function InteractiveBackground() {
         locked = link;
         box = locked?.getBoundingClientRect();
       }
-      if (pointerChanged && target && !scrolling) feedback.point(target, x, y);
+      if (pointerChanged && target && !scrolling) {
+        // Reuse the cursor bounds and move a static gradient once per frame.
+        if (box && link?.classList.contains("water-cta")) {
+          const glow = link.querySelector<HTMLElement>(".water-cta-glow");
+          if (glow) glow.style.transform = `translate3d(${x - box.left}px,${y - box.top}px,0)`;
+        }
+        feedback.point(target, x, y);
+      }
       if (
         pointerChanged &&
         target &&
@@ -194,7 +203,7 @@ export function InteractiveBackground() {
       }
       if (!target || !pointerChanged) return;
       pointerChanged = false;
-      if (!scrolling && back?.parentElement) {
+      if (!scrolling && width && height && back?.parentElement) {
         const driftX = (x / width - 0.5) * 36,
           driftY = (y / height - 0.5) * 48;
         back.parentElement.style.transform =
@@ -286,10 +295,10 @@ export function InteractiveBackground() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
     function onScroll() {
-      if (!scrolling) feedback.reset();
       if (!enabled.matches) return;
       if (target) {
         if (!scrolling) {
+          feedback.reset();
           scrolling = true;
           pointerChanged = true;
           if (!frame) frame = requestAnimationFrame(draw);
@@ -323,7 +332,16 @@ export function InteractiveBackground() {
     window.addEventListener("pointerup", lift, { passive: true });
     window.addEventListener("pointercancel", hide, { passive: true });
     window.addEventListener("pointermove", move, { passive: true });
-    const stopScroll = onScrollFrame(onScroll);
+    // Touch scrolling is already handled by the native scroll timelines.
+    // Reconnect the pointer effects on hybrids when a mouse becomes active.
+    let stopScroll: (() => void) | undefined;
+    function connectMouse() {
+      stopScroll?.();
+      stopScroll = enabled.matches ? onScrollFrame(onScroll) : undefined;
+      last = scrollY;
+    }
+    connectMouse();
+    enabled.addEventListener("change", connectMouse);
     document.addEventListener("mouseleave", hide);
     document.addEventListener("keydown", hide);
     window.addEventListener("blur", hide);
@@ -342,7 +360,8 @@ export function InteractiveBackground() {
       window.removeEventListener("pointerup", lift);
       window.removeEventListener("pointercancel", hide);
       window.removeEventListener("pointermove", move);
-      stopScroll();
+      stopScroll?.();
+      enabled.removeEventListener("change", connectMouse);
       window.removeEventListener("blur", hide);
       document.removeEventListener("mouseleave", hide);
       document.removeEventListener("keydown", hide);

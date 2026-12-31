@@ -797,12 +797,16 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
 /* Pointer-tracking caustic water shimmer */
 .water-cta-glow {
   position: absolute;
-  inset: 0;
+  width: 192px;
+  height: 192px;
+  left: -96px;
+  top: -96px;
+  transform: translate3d(96px, 20px, 0);
   pointer-events: none;
   z-index: 1;
   opacity: 0;
   background: radial-gradient(
-    96px circle at var(--wx, 50%) var(--wy, 50%),
+    96px circle at center,
     rgba(255, 255, 255, 0.34),
     rgba(103, 232, 249, 0.18) 45%,
     transparent 74%
@@ -812,7 +816,7 @@ html[data-pointer]:has([data-theme-toggle][aria-busy])
 
 .water-cta--secondary .water-cta-glow {
   background: radial-gradient(
-    96px circle at var(--wx, 50%) var(--wy, 50%),
+    96px circle at center,
     rgba(34, 211, 238, 0.26),
     rgba(14, 116, 144, 0.12) 48%,
     transparent 74%
@@ -1873,6 +1877,15 @@ html:has(.console-box[open]) {
 [data-reveal="skill"] {
   display: flex;
 }
+/* Keep motion within each padded section. In particular, the footer
+   reveal used to change the document height as it moved into view. */
+main > section:not(.stage),
+footer {
+  contain: layout paint style;
+}
+[data-reveal="skill"] > .entry-motion {
+  contain: layout style;
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-seen][data-scroll-state^="exit-"] > .entry-motion {
     transition:
@@ -1930,6 +1943,10 @@ html:has(.console-box[open]) {
   [data-scroll-state="visible"] .project-tile:hover img {
     transform: scale(1.025);
   }
+  [data-offscreen][data-scroll-state^="exit-"] > .entry-motion,
+  [data-offscreen][data-scroll-state^="exit-"] .project-tile img {
+    transition: none;
+  }
   /* Never hide anything that currently holds keyboard focus */
   [data-scroll-state]:focus-within > .entry-motion {
     opacity: 1 !important;
@@ -1968,8 +1985,7 @@ html:has(.console-box[open]) {
 [data-project][data-tilt] {
   transition-duration: 130ms;
 }
-[data-project]::after {
-  content: "";
+.card-spotlight {
   position: absolute;
   left: -155px;
   top: -155px;
@@ -1977,11 +1993,10 @@ html:has(.console-box[open]) {
   height: 310px;
   background: radial-gradient(circle, var(--accent), transparent 68%);
   pointer-events: none;
-  transform: translate3d(var(--spot-x, 0px), var(--spot-y, 0px), 0);
   opacity: 0;
   transition: opacity 250ms;
 }
-[data-project][data-tilt]::after {
+[data-project][data-tilt] > .card-spotlight {
   opacity: 0.12;
 }
 @layer base {

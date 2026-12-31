@@ -3,21 +3,33 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 // Keep observing each stable wrapper so re-entry works in both directions.
 let observer: IntersectionObserver | undefined;
+let viewport: IntersectionObserver | undefined;
 
 function observe(node: HTMLElement) {
+  // Keep the original inset trigger. Once the wrapper and its moving
+  // child are fully outside the screen, finish the invisible exit.
+  viewport ??= new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    }
+  }, { rootMargin: "32px 0px" });
   observer ??= new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const el = entry.target as HTMLElement;
       const above = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
       // Do not animate dozens of offscreen exits during initial setup.
-      if (entry.isIntersecting) el.dataset.seen = "";
+      if (entry.isIntersecting && !el.hasAttribute("data-seen")) el.dataset.seen = "";
       el.dataset.scrollState = entry.isIntersecting
         ? "visible"
         : above ? "exit-above" : "exit-below";
     }
   }, { rootMargin: "-6% 0px" });
   observer.observe(node);
-  return () => observer?.unobserve(node);
+  viewport.observe(node);
+  return () => {
+    observer?.unobserve(node);
+    viewport?.unobserve(node);
+  };
 }
 
 export function Reveal({
