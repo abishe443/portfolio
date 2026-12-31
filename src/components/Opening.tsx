@@ -21,7 +21,7 @@ export function Opening() {
     if (done) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     // CSS can finish before React hydrates on a slow connection.
-    const finished = curtain.current && getComputedStyle(curtain.current).visibility === "hidden";
+    const finished = curtain.current && getComputedStyle(curtain.current).opacity === "0";
     if (finished || motion.matches || location.hash || window.scrollY > 0) {
       setDone(true);
       return;
@@ -51,7 +51,11 @@ export function Opening() {
       aria-hidden="true"
       className="opening"
       onAnimationEnd={event => {
-        if (event.target === event.currentTarget) setDone(true);
+        // The ::before curtain also reports animationend on this div.
+        // Keep the travelling marks alive through the landing crossfade.
+        if (event.target === event.currentTarget && event.animationName === "finish-opening") {
+          setDone(true);
+        }
       }}
     >
       <div className="opening-dock">

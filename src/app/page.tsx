@@ -24,31 +24,49 @@ const positionIntro = `(() => {
   const words = document.querySelectorAll(".opening-name > span");
   const intro = document.querySelector(".opening");
   if (!intro || words.length !== 2 || targets.length !== 2) return;
+  let landing;
   function measure() {
     const positions = Array.from(words, (word, i) => {
-      if (!targets[i]) return;
       const from = word.getBoundingClientRect();
       const to = targets[i].getBoundingClientRect();
       const ratio = parseFloat(getComputedStyle(targets[i]).fontSize) /
         parseFloat(getComputedStyle(word).fontSize);
       return { word, x: to.left - from.left, y: to.top - from.top, ratio };
     });
+    const flight = landing && words[0].firstElementChild.getAnimations?.()
+      .find(animation => animation.animationName === "name-flight");
+    if (landing && (flight?.effect.getComputedTiming().progress ?? 1) > 0.23) {
+      // On narrow screens a font swap can change the role's line count.
+      // Adjust the independent translate layer, never restart the flight.
+      positions.forEach((pos, i) => {
+        pos.word.style.setProperty("--landing-shift",
+          (pos.x - landing[i].x) + "px " + (pos.y - landing[i].y) + "px");
+      });
+      return;
+    }
+    landing = positions;
     for (const pos of positions) {
-      if (!pos) continue;
       pos.word.style.setProperty("--dx", pos.x + "px");
       pos.word.style.setProperty("--dy", pos.y + "px");
       pos.word.style.setProperty("--ratio", pos.ratio);
     }
   }
-  // CSS starts immediately. Only update the landing coordinates while
-  // the name is still centered, never during the flight.
-  const start = performance.now();
-  requestAnimationFrame(() => {
-    if (!intro.isConnected) return;
+  // ResizeObserver runs after layout but before paint. Avoid forcing the
+  // browser to lay out a partially parsed document or waiting for React.
+  if (!("ResizeObserver" in window)) {
+    requestAnimationFrame(measure);
+    return;
+  }
+  const sizes = new ResizeObserver(() => {
+    if (!intro.isConnected) return sizes.disconnect();
     measure();
-    document.fonts.ready.then(() => {
-      if (intro.isConnected && performance.now() - start < 700) measure();
-    });
+  });
+  sizes.observe(intro);
+  sizes.observe(targets[0].closest(".stage-copy"));
+  sizes.observe(document.querySelector(".stage .student-role"));
+  sizes.observe(words[0].closest(".opening-copy"));
+  intro.addEventListener("animationend", event => {
+    if (event.animationName === "finish-opening") sizes.disconnect();
   });
 })();`;
 
@@ -79,15 +97,15 @@ export default function HomePage() {
       <main id="main-content" className="flex-1">
         <Hero />
         <script dangerouslySetInnerHTML={{ __html: positionIntro }} />
-        <Suspense fallback={null}>
-          <About />
-          <Skills />
-          <Projects />
-          <Education hasCV={hasCV} />
-          <Journey />
-          <OptionalSections />
-          <Contact />
-        </Suspense>
+        {/* Separate hydration boundaries let React yield between sections
+            while keeping the full page in the server-rendered HTML. */}
+        <Suspense fallback={null}><About /></Suspense>
+        <Suspense fallback={null}><Skills /></Suspense>
+        <Suspense fallback={null}><Projects /></Suspense>
+        <Suspense fallback={null}><Education hasCV={hasCV} /></Suspense>
+        <Suspense fallback={null}><Journey /></Suspense>
+        <Suspense fallback={null}><OptionalSections /></Suspense>
+        <Suspense fallback={null}><Contact /></Suspense>
       </main>
       <Footer />
     </div>
