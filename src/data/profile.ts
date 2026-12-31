@@ -14,9 +14,9 @@ export const siteConfig = {
     VERIFIED_PRODUCTION_URL,
   language: "en",
   titleTemplate: "%s | Abishek Khanal",
-  defaultTitle: "Abishek Khanal — BIT Student | Aspiring Cloud & Full-Stack Developer",
+  defaultTitle: "Abishek Khanal | Cloud & Full-Stack Development Portfolio",
   description:
-    "Abishek Khanal is a BIT student in Nepal learning cloud deployment and MERN development. Explore NEPAL 360, read the portfolio case study or download his CV.",
+    "Abishek Khanal is a BIT student in Nepal learning cloud computing and full-stack development. Explore his projects, including NEPAL 360, and download his CV.",
   keywords: [
     "Abishek Khanal",
     "BIT Student",
@@ -54,7 +54,7 @@ export const profile = {
 
   introduction: "I’m learning to build full-stack web apps and deploy them in the cloud. Away from code, I edit videos and experiment with visual storytelling.",
   about: {
-    lead: "I’m a BIT student at Mahendra Morang Adarsha Multiple Campus in Biratnagar.",
+    lead: "I’m Abishek Khanal, a Bachelor of Information Technology student at Mahendra Morang Adarsha Multiple Campus in Biratnagar, Nepal.",
     paragraphs: [
       "My current goal is to take a MERN app from a working prototype to a live cloud deployment.",
     ],

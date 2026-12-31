@@ -12,11 +12,11 @@
 ## Skills (Confirmed Levels Only)
 - Currently Learning: Cloud Fundamentals, Vercel, Web Deployment
 - Familiar: HTML5, CSS3, JavaScript, React, Node.js, MongoDB, SQL, C, C++, Java, Antigravity, Git, GitHub, VS Code, Figma, Video Editing, Visual Storytelling, Cuts & Pacing
-- Core Strengths: Problem Solving, Communication, Teamwork & Collaboration, Critical Thinking, Adaptability
 
 ## Featured Projects & Pages
 - [Portfolio Home](https://www.abishekkhanal.com.np/): Overview, skills, education, learning timeline, résumé, and contact details.
 - [NEPAL 360](https://nepal360.abishekkhanal.com.np/): Travel & culture guide exploring Nepal from Pokhara to the Himalayas with an interactive map.
+- [NEPAL 360 walkthrough by Abishek Khanal](https://www.abishekkhanal.com.np/projects/nepal-360)
 - [Developer Console Portfolio Case Study](https://www.abishekkhanal.com.np/projects/developer-console): Case study detailing keyboard navigation, terminal commands, and performance profiling.
 - [Sitemap](https://www.abishekkhanal.com.np/sitemap.xml)
 

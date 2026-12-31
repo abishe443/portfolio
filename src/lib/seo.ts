@@ -3,7 +3,7 @@ import { profile, siteConfig } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { isValidExternalUrl } from "@/lib/utils";
-import type { Project } from "@/types/portfolio";
+
 
 export function safeJsonLdStringify(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
@@ -46,6 +46,8 @@ export function buildSiteJsonLd() {
     "@type": "Person",
     "@id": personId,
     name: profile.fullName,
+    givenName: "Abishek",
+    familyName: "Khanal",
     jobTitle: "BIT student",
     description: siteConfig.description,
     knowsAbout,
@@ -133,7 +135,7 @@ export function buildSiteJsonLd() {
           "@type": "CreativeWork",
           name: project.title,
           description: project.summary,
-          ...(project.caseStudy ? { author: { "@id": personId } } : {}),
+          ...(baseUrl && project.caseStudy ? { subjectOf: { "@id": `${baseUrl}/projects/${project.slug}#article` } } : {}),
         };
 
         if (itemUrl) {
@@ -170,7 +172,7 @@ export const buildPersonJsonLd = buildSiteJsonLd;
 /**
  * Builds Schema.org @graph (CreativeWork + BreadcrumbList) for a project case-study page.
  */
-export function buildProjectJsonLd(project: Project) {
+export function buildProjectJsonLd(project: (typeof featuredProjects)[number]) {
   const baseUrl = getBaseUrl();
   const personId = baseUrl ? `${baseUrl}/#person` : "#person";
   const websiteId = baseUrl ? `${baseUrl}/#website` : "#website";
@@ -185,11 +187,13 @@ export function buildProjectJsonLd(project: Project) {
     inLanguage: siteConfig.language,
     author: { "@type": "Person", "@id": personId, name: profile.fullName },
     isPartOf: { "@type": "WebSite", "@id": websiteId, name: profile.fullName },
-    keywords: project.technologies.join(", "),
+    ...(project.technologies.length ? { keywords: project.technologies.join(", ") } : {}),
   };
 
   if (projectUrl) {
+    creativeWork["@id"] = projectUrl + "#article";
     creativeWork.url = projectUrl;
+    if (project.liveUrl) creativeWork.about = { "@type": "WebSite", url: project.liveUrl, name: project.title };
     creativeWork.mainEntityOfPage = projectUrl;
   }
 

@@ -6,7 +6,7 @@ const canonical = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.abish
 const preview = process.env.TEST_PREVIEW === "1";
 const read = (path) => fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(20000) });
 
-for (const path of ["/", "/projects/developer-console"]) {
+for (const path of ["/", "/projects/developer-console", "/projects/nepal-360"]) {
   test(path + " has working metadata, headers and internal links", async () => {
     const response = await read(path);
     assert.equal(response.status, 200);
@@ -16,6 +16,12 @@ for (const path of ["/", "/projects/developer-console"]) {
     const html = await response.text();
     assert.doesNotMatch(html, /\.vercel\.app\b/i);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    assert.match(html, /<title>[^<]*Abishek Khanal/);
+    if (path === "/projects/nepal-360") {
+      for (const page of ["map", "adventure", "culture"]) {
+        assert.ok(html.includes('href="https://nepal360.abishekkhanal.com.np/' + page + '"'));
+      }
+    }
     const canonicalHref = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert.equal(new URL(canonicalHref).href, new URL(path, canonical).href);
     const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1];
@@ -31,6 +37,7 @@ for (const path of ["/", "/projects/developer-console"]) {
       else if (token) assert.ok(html.includes('name="' + name + '" content="' + token.trim() + '"'));
     }
     if (path === "/") {
+      assert.ok(html.includes('href="/projects/nepal-360"'));
       assert.match(html, /<a [^>]*href="\/projects\/developer-console"/);
       assert.match(html, /<a [^>]*href="https:\/\/nepal360\.abishekkhanal\.com\.np\//);
       assert.match(html, /<a [^>]*href="mailto:/);
@@ -38,6 +45,9 @@ for (const path of ["/", "/projects/developer-console"]) {
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1])["@graph"];
     assert.ok(graph.some(item => item["@type"] === (path === "/" ? "ProfilePage" : "CreativeWork")));
     if (path === "/") {
+      const person = graph.find(item => item["@type"] === "Person");
+      assert.equal(person.givenName + " " + person.familyName, "Abishek Khanal");
+      assert.equal(graph.find(item => item["@type"] === "ProfilePage").mainEntity["@id"], person["@id"]);
       const list = graph.find(item => item["@type"] === "ItemList");
       assert.equal(list.numberOfItems, list.itemListElement.length);
       assert.ok(list.itemListElement.some(entry => entry.item.name === "NEPAL 360"));
@@ -61,6 +71,7 @@ for (const path of ["/", "/projects/developer-console"]) {
 
 test("discovery files, CV, redirects and missing pages", async () => {
   const sitemap = await (await read("/sitemap.xml")).text();
+  assert.ok(sitemap.includes(new URL("/projects/nepal-360", canonical).href));
   assert.ok(sitemap.includes(new URL("/projects/developer-console", canonical).href));
   assert.ok((await (await read("/robots.txt")).text()).includes(canonical.origin + "/sitemap.xml"));
   const links = await (await read("/llms.txt")).text();

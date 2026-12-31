@@ -1,6 +1,6 @@
 # Abishek Khanal | Portfolio
 
-[Live portfolio](https://www.abishekkhanal.com.np/) · [Developer Console case study](https://www.abishekkhanal.com.np/projects/developer-console)
+[Abishek Khanal’s portfolio](https://www.abishekkhanal.com.np/) · [NEPAL 360 walkthrough](https://www.abishekkhanal.com.np/projects/nepal-360) · [Developer Console case study](https://www.abishekkhanal.com.np/projects/developer-console)
 
 Abishek is a BIT student learning cloud deployment and full-stack development. The homepage features NEPAL 360, a downloadable CV, a keyboard command menu and a small terminal. The case study explains the portfolio implementation.
 

@@ -6,7 +6,13 @@ type FeaturedProject = Pick<Project, "slug" | "title" | "category" | "summary" |
   year?: string;
 };
 
-export const projects: Project[] = [
+type TravelGuide = FeaturedProject & {
+  featured: true;
+  liveUrl: string;
+  walkthrough: { title: string; text: string; path: string; link: string }[];
+};
+
+export const projects: (Project | TravelGuide)[] = [
   {
     slug: "developer-console",
     title: "Developer Console Portfolio",
@@ -37,9 +43,6 @@ export const projects: Project[] = [
     featured: false,
     status: "In Progress",
   },
-];
-
-export const featuredProjects: FeaturedProject[] = [
   {
     slug: "nepal-360",
     title: "NEPAL 360",
@@ -50,14 +53,38 @@ export const featuredProjects: FeaturedProject[] = [
     imageAlt: "NEPAL 360 homepage featuring Manaslu and a selection of destinations",
     liveUrl: "https://nepal360.abishekkhanal.com.np/",
     technologies: [],
+    featured: true,
+    walkthrough: [
+      {
+        title: "Find a place on the map",
+        text: "Start with Pokhara. If you know the city but not the district, open Gandaki Province and look for Kaski. Select the district to see nearby landmarks and local dishes. The same map covers all 77 districts across Nepal’s seven provinces.",
+        path: "/map",
+        link: "Open the district map",
+      },
+      {
+        title: "Compare two treks near Pokhara",
+        text: "The Annapurna Base Camp and Ghorepani Poon Hill routes both appear in the trekking guide. Compare their starting points, durations and elevations before choosing which route to research in more detail.",
+        path: "/adventure",
+        link: "Compare trekking routes",
+      },
+      {
+        title: "Explore the stories behind the places",
+        text: "For a different way to plan a day in the Kathmandu Valley, look up Bhaktapur Durbar Square and then read about Biska Jatra. The culture guide connects places with the festivals, food and craft traditions that give them meaning.",
+        path: "/culture",
+        link: "Browse culture and heritage",
+      },
+    ],
     highlights: [
       ["Explore", "Browse nature, adventure and culture guides."],
       ["Map", "Find destinations across Nepal."],
     ],
   },
+];
+
+export const featuredProjects: FeaturedProject[] = [
   ...projects.filter((project) => project.featured).map((project) => ({ ...project, caseStudy: true })),
 ];
 
-export function getProjectBySlug(slug: string): Project | undefined {
+export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
 }

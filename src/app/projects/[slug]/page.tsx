@@ -38,15 +38,16 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       ]
     : undefined;
 
+  const title = "walkthrough" in project ? "NEPAL 360 – Interactive Map and Travel Guide" : project.title;
   return {
-    title: project.title,
+    title,
     description: project.summary,
     alternates: {
       canonical: canonicalPath,
     },
     openGraph: {
       type: "article",
-      title: `${project.title} | ${profile.fullName}`,
+      title: `${title} | ${profile.fullName}`,
       description: project.summary,
       url: canonicalPath,
       siteName: profile.fullName,
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} | ${profile.fullName}`,
+      title: `${title} | ${profile.fullName}`,
       description: project.summary,
       ...(ogImages ? { images: [project.image!] } : {}),
     },
@@ -93,13 +94,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <header className="mt-8 border-b border-[var(--border)] pb-8">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
               <span className="text-[var(--accent)]">{project.category}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.year}</span>
-              {project.status ? (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{project.status}</span>
-                </>
+              {project.year && <span>· {project.year}</span>}
+              {"status" in project && project.status ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.status}</span>
+                  </>
               ) : null}
             </div>
             <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
@@ -109,6 +109,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <Words>{project.summary}</Words>
             </p>
 
+            <p className="mt-3 text-sm text-[var(--text-muted)]">
+              By <Link href="/" rel="author" className="text-[var(--accent)] hover:underline">{profile.fullName}</Link>
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {project.liveUrl && isValidExternalUrl(project.liveUrl) ? (
                 <a
@@ -148,6 +151,25 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
           ) : null}
 
+          {"walkthrough" in project ? (
+            <div className="mt-10 max-w-[68ch] space-y-8 leading-relaxed text-[var(--copy)]">
+              <section>
+                <h2 className="mb-2 text-xl font-semibold text-[var(--text)]">How I’d plan a trip with NEPAL 360</h2>
+                <p>Someone planning a trip might know exactly where they want to go. Someone else might only know they have time for a short trek. The map and the trekking guide give each visitor a place to start.</p>
+              </section>
+              {project.walkthrough.map(step => (
+                <section key={step.path}>
+                  <h2 className="mb-2 text-xl font-semibold text-[var(--text)]">{step.title}</h2>
+                  <p>{step.text}</p>
+                  <a className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline"
+                    href={new URL(step.path, project.liveUrl).href}>
+                    {step.link}<ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </section>
+              ))}
+            </div>
+          ) : (
+          <>
           <dl className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
             <div className="bg-[var(--surface-elevated)] p-4">
               <dt className="font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -208,6 +230,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </section>
             ) : null}
           </div>
+          </>
+          )}
         </article>
       </main>
       <Footer />

@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  async redirects() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: "portfolio-seven-phi-41[.]vercel[.]app" }],
+      destination: "https://www.abishekkhanal.com.np/:path*",
+      permanent: true,
+    }];
+  },
   async headers() {
     return [
       {
