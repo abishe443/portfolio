@@ -109,7 +109,7 @@ export interface AchievementItem {
 }
 
 export interface ContactChannel {
-  id: "email" | "github" | "linkedin" | "instagram" | "facebook" | "youtube" | "tiktok";
+  id: "email" | "github" | "linkedin" | "instagram" | "facebook" | "youtube";
   label: string;
   /** Leave empty until you are ready to publish your real address/URL. */
   value: string;

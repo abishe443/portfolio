@@ -370,23 +370,6 @@ main section h2 {
   color: #1877f2;
 }
 
-.social-links a[data-brand="tiktok"]:hover {
-  border-color: rgba(6, 182, 212, 0.48);
-  background: linear-gradient(
-    135deg,
-    rgba(37, 244, 238, 0.1) 0%,
-    rgba(254, 44, 85, 0.09) 100%
-  );
-
-  color: var(--text);
-}
-.social-links a[data-brand="tiktok"]:hover svg {
-  color: #0891b2;
-}
-.dark .social-links a[data-brand="tiktok"]:hover svg {
-  color: #f8fafc;
-}
-
 .social-links a[data-brand="youtube"]:hover {
   border-color: rgba(255, 0, 0, 0.45);
   background: rgba(255, 0, 0, 0.08);

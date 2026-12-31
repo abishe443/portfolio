@@ -124,7 +124,6 @@ export const profile = {
     { id: "facebook", label: "Facebook", value: "https://www.facebook.com/abishek.khanal.908" },
     { id: "instagram", label: "Instagram", value: "" },
     { id: "youtube", label: "YouTube", value: "" },
-    { id: "tiktok", label: "TikTok", value: "https://www.tiktok.com/@zoro_.444" },
   ] satisfies ContactChannel[],
 
   footerStatement:
